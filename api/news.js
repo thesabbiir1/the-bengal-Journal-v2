@@ -1,5 +1,4 @@
 
-
 import Parser from 'rss-parser';
 
 const parser = new Parser({
@@ -119,12 +118,13 @@ const SOURCES = [
   }
 ];
 
-// Google News RSS acts as a fallback where direct RSS fails.
+// Google News RSS fallback
 function googleFallback(domain) {
   const query = encodeURIComponent(`site:${domain}`);
   return `https://news.google.com/rss/search?q=${query}&hl=bn&gl=BD&ceid=BD:bn`;
 }
 
+// Clean HTML and RSS text
 function cleanText(value = '') {
   return String(value)
     .replace(/<[^>]*>/g, ' ')
@@ -136,6 +136,7 @@ function cleanText(value = '') {
     .trim();
 }
 
+// Read RSS feed and keep only articles with summaries
 async function readFeed(url, sourceName) {
   const response = await fetch(url, {
     headers: {
@@ -159,6 +160,7 @@ async function readFeed(url, sourceName) {
 
   return (feed.items || []).map(item => {
     const title = cleanText(item.title);
+
     const summary = cleanText(
       item.contentSnippet ||
       item.description ||
@@ -168,7 +170,15 @@ async function readFeed(url, sourceName) {
 
     const url = item.link || item.guid || '';
 
-    if (!title || !url) return null;
+    // Skip articles without a proper summary
+    if (
+      !title ||
+      !url ||
+      !summary ||
+      summary.length < 40
+    ) {
+      return null;
+    }
 
     const dateValue =
       item.isoDate ||
@@ -193,6 +203,7 @@ async function readFeed(url, sourceName) {
   }).filter(Boolean);
 }
 
+// Fetch each source with automatic fallback
 async function fetchSource(source) {
   const urls = [
     ...source.feeds,
@@ -222,12 +233,14 @@ async function fetchSource(source) {
   };
 }
 
+// Normalize titles for duplicate detection
 function normalizeTitle(title) {
   return cleanText(title)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '');
 }
 
+// Remove duplicate news
 function mergeDuplicates(articles) {
   const unique = new Map();
 
@@ -255,6 +268,7 @@ function mergeDuplicates(articles) {
   return [...unique.values()];
 }
 
+// Main API handler
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -266,7 +280,6 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Fetch all newspaper sources concurrently.
     const results = await Promise.allSettled(
       SOURCES.map(source => fetchSource(source))
     );
@@ -285,8 +298,10 @@ export default async function handler(req, res) {
       }
     }
 
+    // Keep only summarized and unique articles
     const articles = mergeDuplicates(allArticles);
 
+    // Sort newest first
     articles.sort((a, b) => {
       const dateA = a.published
         ? new Date(a.published).getTime()
@@ -320,8 +335,8 @@ export default async function handler(req, res) {
       updatedAt: now.toISOString(),
 
       note:
-        successfulSources.length === 0
-          ? 'কোনো সংবাদ উৎস থেকে তথ্য পাওয়া যায়নি।'
+        articles.length === 0
+          ? 'পর্যাপ্ত সারাংশসহ কোনো সংবাদ পাওয়া যায়নি।'
           : successfulSources.length < SOURCES.length
             ? 'কিছু সংবাদ উৎস সাময়িকভাবে কাজ করছে না।'
             : null
@@ -336,3 +351,4 @@ export default async function handler(req, res) {
     });
   }
 }
+
