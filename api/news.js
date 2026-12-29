@@ -1,318 +1,338 @@
 
-<!doctype html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff">
-<title>The Bengal Journal</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+import Parser from 'rss-parser';
 
-<style>
-:root{
---ink:#171717;
---muted:#777;
---line:#dedbd5;
---accent:#843d32;
---soft:#f7f6f3
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-margin:0;background:#fff;color:var(--ink);
-font-family:'Noto Serif Bengali',serif
-}
-.wrap{max-width:1080px;margin:auto;padding:0 22px}
-.mast{
-display:flex;justify-content:space-between;
-padding:12px 0;border-bottom:1px solid var(--line);
-font-size:11px;color:var(--muted)
-}
-header{
-text-align:center;padding:34px 0 25px;
-border-bottom:4px double var(--ink)
-}
-.kicker{
-font-size:11px;letter-spacing:.14em;color:var(--muted)
-}
-h1{
-font:800 clamp(39px,7vw,70px)/1.1 'Playfair Display',Georgia,serif;
-letter-spacing:-.045em;margin:12px 0 5px
-}
-.tag{font-size:13px;color:var(--muted)}
-nav{
-display:flex;justify-content:center;gap:22px;
-flex-wrap:wrap;padding:14px 0;
-border-bottom:1px solid var(--line)
-}
-nav a{font-size:13px;color:var(--ink);text-decoration:none}
-.status{
-display:flex;justify-content:space-between;
-gap:10px;padding:14px 0;
-font-size:11px;color:var(--muted)
-}
-.edition{padding:22px 0;border-bottom:1px solid var(--line)}
-.eyebrow{
-font:11px 'Playfair Display',serif;
-letter-spacing:.18em;color:var(--accent)
-}
-.edition h2{font-size:25px;margin:8px 0}
-.edition p{
-font-size:13px;line-height:1.9;color:var(--muted);margin:0
-}
-.section{
-display:flex;justify-content:space-between;align-items:end;
-border-bottom:2px solid var(--ink);padding:25px 0 9px
-}
-.section h2{font-size:23px;margin:0}
-.section span{
-font:10px 'Playfair Display',serif;
-letter-spacing:.14em;color:var(--muted)
-}
-.grid{
-display:grid;grid-template-columns:1fr 1fr;gap:0 34px
-}
-.story{padding:18px 0;border-bottom:1px solid var(--line)}
-.story.feature{
-grid-column:1/-1;background:var(--soft);
-padding:22px;margin-top:14px
-}
-.meta{font-size:10px;color:var(--accent)}
-.story h3{font-size:19px;line-height:1.6;margin:8px 0}
-.story.feature h3{font-size:25px}
-.story p{
-font-size:13px;line-height:1.9;color:#666;margin:0 0 10px
-}
-.foot{
-display:flex;justify-content:space-between;
-gap:10px;font-size:10px;color:#999
-}
-.foot a{
-color:#555;text-decoration:none;border-bottom:1px solid #aaa
-}
-.notice{
-margin:20px 0;padding:12px 14px;
-background:var(--soft);font-size:11px;
-line-height:1.8;color:#666
-}
-.empty{padding:24px 0;color:var(--muted);font-size:13px}
-footer{
-text-align:center;border-top:4px double var(--ink);
-margin-top:28px;padding:24px 0 38px;
-color:#888;font:10px 'Playfair Display',serif;
-letter-spacing:.12em
-}
-@media(max-width:650px){
-.wrap{padding:0 16px}
-.grid{grid-template-columns:1fr}
-.story.feature{grid-column:auto}
-.story.feature h3{font-size:21px}
-.status{flex-wrap:wrap}
-nav{gap:12px 18px}
-}
-</style>
-</head>
-
-<body>
-<div class="wrap">
-
-<div class="mast">
-<span id="today">আজকের সংবাদ</span>
-<span>THE DAILY EDITION</span>
-</div>
-
-<header>
-<div class="kicker">বাংলাদেশ · বিশ্ব · বিশ্লেষণ</div>
-<h1>The Bengal Journal</h1>
-<div class="tag">Your Daily Window to Bangladesh and the World</div>
-</header>
-
-<nav>
-<a href="#top">শীর্ষ সংবাদ</a>
-<a href="#more">আরও খবর</a>
-<a href="#top">বাংলাদেশ</a>
-<a href="#more">বিশ্ব</a>
-<a href="#more">খেলাধুলা</a>
-<a href="#more">বিজ্ঞান ও প্রযুক্তি</a>
-<a href="#more">বিনোদন</a>
-</nav>
-
-<div class="status">
-<span id="count">আজকের সংবাদ সংগ্রহ করা হচ্ছে…</span>
-<span id="refresh">সর্বশেষ আপডেট: —</span>
-</div>
-
-<section class="edition">
-<div class="eyebrow">THE DAILY BRIEFING</div>
-<h2>আজকের গুরুত্বপূর্ণ খবর, এক নজরে</h2>
-<p>
-প্রতিটি প্রতিবেদনের সংক্ষিপ্ত বাংলা বিবরণ, প্রকাশকের পরিচয়
-এবং মূল সংবাদে যাওয়ার লিংক।
-তালিকাটি প্রতি ১০ মিনিটে রিফ্রেশ হয়।
-শুধু বাংলাদেশ সময় অনুযায়ী আজ প্রকাশিত খবর দেখানো হয়।
-</p>
-</section>
-
-<div class="section" id="top">
-<h2>প্রথম ১০ · শীর্ষ সংবাদ</h2>
-<span>TOP STORIES</span>
-</div>
-
-<div class="grid" id="toplist">
-<div class="empty">সংবাদ লোড হচ্ছে…</div>
-</div>
-
-<div class="section" id="more">
-<h2>আরও ১০ · অন্যান্য খবর</h2>
-<span>MORE STORIES</span>
-</div>
-
-<div class="grid" id="morelist"></div>
-
-<div class="notice" id="notice">
-সংবাদসূত্রের অবস্থা যাচাই করা হচ্ছে…
-</div>
-
-<div class="empty" id="message"></div>
-
-<footer>
-THE BENGAL JOURNAL · INDEPENDENT DAILY NEWS DIGEST
-</footer>
-
-</div>
-
-<script>
-const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-
-function card(a, i, feature = false) {
-
-const d = a.published
-? new Date(a.published).toLocaleString('bn-BD',{
-hour:'2-digit',
-minute:'2-digit',
-day:'numeric',
-month:'short',
-timeZone:'Asia/Dhaka'
-})
-: '';
-
-const sources = Array.isArray(a.sources)
-? a.sources.join(' / ')
-: a.source || 'সংবাদসূত্র';
-
-return `
-<article class="story ${feature?'feature':''}">
-
-<div class="meta">
-${String(i+1).padStart(2,'0')}
-· ${esc(a.category)}
-· ${esc(sources)}
-</div>
-
-<h3>${esc(a.title)}</h3>
-
-<p>${esc(a.summary)}</p>
-
-<div class="foot">
-<span>${d}</span>
-<a href="${esc(a.url)}"
-target="_blank"
-rel="noopener noreferrer">
-মূল প্রতিবেদন ↗
-</a>
-</div>
-
-</article>
-`;
-}
-
-async function load() {
-
-const msg = document.getElementById('message');
-
-try {
-
-const r = await fetch('/api/news',{
-cache:'no-store'
+const parser = new Parser({
+  timeout: 10000,
+  headers: {
+    'User-Agent': 'TheBengalJournal/2.0 (News Aggregator)'
+  }
 });
 
-if(!r.ok) {
-throw Error('নিউজ সার্ভার সাড়া দেয়নি ('+r.status+')');
+// 20 Bangladeshi newspaper sources
+const SOURCES = [
+  {
+    name: 'Prothom Alo',
+    domain: 'prothomalo.com',
+    feeds: ['https://www.prothomalo.com/feed/']
+  },
+  {
+    name: 'Bangladesh Pratidin',
+    domain: 'bd-pratidin.com',
+    feeds: ['https://www.bd-pratidin.com/rss.xml']
+  },
+  {
+    name: 'Jugantor',
+    domain: 'jugantor.com',
+    feeds: [
+      'https://www.jugantor.com/feed/rss.xml',
+      'https://www.jugantor.com/rss.xml'
+    ]
+  },
+  {
+    name: 'Kaler Kantho',
+    domain: 'kalerkantho.com',
+    feeds: ['https://www.kalerkantho.com/rss.xml']
+  },
+  {
+    name: 'The Daily Ittefaq',
+    domain: 'ittefaq.com.bd',
+    feeds: ['https://www.ittefaq.com.bd/rss.xml']
+  },
+  {
+    name: 'Samakal',
+    domain: 'samakal.com',
+    feeds: [
+      'https://samakal.com/feed',
+      'https://samakal.com/rss.xml'
+    ]
+  },
+  {
+    name: 'Janakantha',
+    domain: 'dailyjanakantha.com',
+    feeds: ['https://www.dailyjanakantha.com/rss.xml']
+  },
+  {
+    name: 'Amader Shomoy',
+    domain: 'dainikamadershomoy.com',
+    feeds: ['https://www.dainikamadershomoy.com/feed']
+  },
+  {
+    name: 'Manab Zamin',
+    domain: 'mzamin.com',
+    feeds: ['https://mzamin.com/rss.xml']
+  },
+  {
+    name: 'Bhorer Kagoj',
+    domain: 'bhorerkagoj.com',
+    feeds: ['https://www.bhorerkagoj.com/feed']
+  },
+  {
+    name: 'The Sangbad',
+    domain: 'sangbad.net.bd',
+    feeds: ['https://sangbad.net.bd/feed/']
+  },
+  {
+    name: 'Daily Inqilab',
+    domain: 'dailyinqilab.com',
+    feeds: ['https://www.dailyinqilab.com/feed']
+  },
+  {
+    name: 'Alokito Bangladesh',
+    domain: 'alokitobangladesh.com',
+    feeds: ['https://www.alokitobangladesh.com/feed']
+  },
+  {
+    name: 'Bonik Barta',
+    domain: 'bonikbarta.net',
+    feeds: ['https://bonikbarta.net/feed']
+  },
+  {
+    name: 'Desh Rupantor',
+    domain: 'deshrupantor.com',
+    feeds: ['https://www.deshrupantor.com/feed']
+  },
+  {
+    name: 'Ajker Patrika',
+    domain: 'ajkerpatrika.com',
+    feeds: ['https://www.ajkerpatrika.com/feed']
+  },
+  {
+    name: 'Daily Naya Diganta',
+    domain: 'dailynayadiganta.com',
+    feeds: ['https://www.dailynayadiganta.com/rss.xml']
+  },
+  {
+    name: 'Jaijaidin',
+    domain: 'jaijaidinbd.com',
+    feeds: ['https://www.jaijaidinbd.com/feed']
+  },
+  {
+    name: 'Kalbela',
+    domain: 'kalbela.com',
+    feeds: ['https://www.kalbela.com/feed']
+  },
+  {
+    name: 'Amar Desh',
+    domain: 'amardesh.com',
+    feeds: ['https://www.amardesh.com/feed']
+  }
+];
+
+// Google News RSS acts as a fallback where direct RSS fails.
+function googleFallback(domain) {
+  const query = encodeURIComponent(`site:${domain}`);
+  return `https://news.google.com/rss/search?q=${query}&hl=bn&gl=BD&ceid=BD:bn`;
 }
 
-const d = await r.json();
-
-const top = Array.isArray(d.top) ? d.top : [];
-const more = Array.isArray(d.more) ? d.more : [];
-
-// FIXED: Backend-এর প্রকৃত Property Name ব্যবহার করা হয়েছে
-const checked = Number(d.sourcesConfigured || 0);
-const working = Number(d.sourcesWorking || 0);
-const failures = Math.max(0, checked - working);
-
-document.getElementById('today').textContent =
-'আজ · '+d.date;
-
-document.getElementById('count').textContent =
-`আজকের ${d.total}টি সংবাদ · ${working}/${checked}টি সংবাদসূত্র সচল`;
-
-document.getElementById('refresh').textContent =
-'সর্বশেষ আপডেট: '+
-new Date(d.updatedAt).toLocaleTimeString('bn-BD',{
-hour:'2-digit',
-minute:'2-digit',
-timeZone:'Asia/Dhaka'
-});
-
-document.getElementById('toplist').innerHTML =
-top.length
-? top.map((a,i)=>card(a,i,i===0)).join('')
-: '<div class="empty">আজকের তারিখে RSS-এ খবর পাওয়া যায়নি।</div>';
-
-document.getElementById('morelist').innerHTML =
-more.length
-? more.map((a,i)=>card(a,i)).join('')
-: '<div class="empty">আরও খবর পাওয়া যায়নি।</div>';
-
-document.getElementById('notice').textContent =
-(d.note || 'সংবাদ প্রকাশকদের RSS ফিড থেকে সংগ্রহ করা হয়েছে.')
-+
-` মোট ${checked}টি সংবাদসূত্র পরীক্ষা করা হয়েছে।
-${working}টি সচল এবং ${failures}টি বর্তমানে সাড়া দিচ্ছে না।`;
-
-msg.textContent =
-d.total < 20
-? `এখন ${d.total}টি আজকের খবর পাওয়া গেছে। পুরোনো বা বানানো খবর দিয়ে ২০টি পূরণ করা হয় না।`
-: '';
-
-} catch(e) {
-
-msg.textContent =
-'লাইভ সংবাদ আনতে সমস্যা হচ্ছে: '+e.message;
-
-document.getElementById('toplist').innerHTML =
-'<div class="empty">সংবাদ লোড করা সম্ভব হয়নি। পরে আবার চেষ্টা করুন।</div>';
-
-document.getElementById('notice').textContent =
-'সার্ভারের সঙ্গে সংযোগ স্থাপন করা যাচ্ছে না।';
-
+function cleanText(value = '') {
+  return String(value)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&#39;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
+async function readFeed(url, sourceName) {
+  const response = await fetch(url, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 TheBengalJournal/2.0',
+      'Accept': 'application/rss+xml, application/xml, text/xml, */*'
+    },
+    signal: AbortSignal.timeout(10000)
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status}`);
+  }
+
+  const xml = await response.text();
+
+  if (!xml.includes('<rss') && !xml.includes('<feed')) {
+    throw new Error('Invalid RSS response');
+  }
+
+  const feed = await parser.parseString(xml);
+
+  return (feed.items || []).map(item => {
+    const title = cleanText(item.title);
+    const summary = cleanText(
+      item.contentSnippet ||
+      item.description ||
+      item.content ||
+      ''
+    );
+
+    const url = item.link || item.guid || '';
+
+    if (!title || !url) return null;
+
+    const dateValue =
+      item.isoDate ||
+      item.pubDate ||
+      item.date ||
+      null;
+
+    const parsedDate = dateValue ? new Date(dateValue) : null;
+
+    return {
+      title,
+      summary: summary.slice(0, 500),
+      url,
+      published:
+        parsedDate && !Number.isNaN(parsedDate.getTime())
+          ? parsedDate.toISOString()
+          : null,
+      source: sourceName,
+      sources: [sourceName],
+      category: 'সর্বশেষ'
+    };
+  }).filter(Boolean);
 }
 
-load();
+async function fetchSource(source) {
+  const urls = [
+    ...source.feeds,
+    googleFallback(source.domain)
+  ];
 
-setInterval(load,10*60*1000);
+  for (const url of urls) {
+    try {
+      const articles = await readFeed(url, source.name);
 
-</script>
-</body>
-</html>
+      if (articles.length > 0) {
+        return {
+          name: source.name,
+          success: true,
+          articles
+        };
+      }
+    } catch (error) {
+      // Try the next feed automatically.
+    }
+  }
+
+  return {
+    name: source.name,
+    success: false,
+    articles: []
+  };
+}
+
+function normalizeTitle(title) {
+  return cleanText(title)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]/gu, '');
+}
+
+function mergeDuplicates(articles) {
+  const unique = new Map();
+
+  for (const article of articles) {
+    const key = normalizeTitle(article.title);
+
+    if (!key) continue;
+
+    if (unique.has(key)) {
+      const existing = unique.get(key);
+
+      existing.sources = [
+        ...new Set([
+          ...existing.sources,
+          ...article.sources
+        ])
+      ];
+
+      continue;
+    }
+
+    unique.set(key, article);
+  }
+
+  return [...unique.values()];
+}
+
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (req.method !== 'GET') {
+    return res.status(405).json({
+      error: 'Method not allowed'
+    });
+  }
+
+  try {
+    // Fetch all newspaper sources concurrently.
+    const results = await Promise.allSettled(
+      SOURCES.map(source => fetchSource(source))
+    );
+
+    const successfulSources = [];
+    const allArticles = [];
+
+    for (const result of results) {
+      if (result.status !== 'fulfilled') continue;
+
+      const data = result.value;
+
+      if (data.success) {
+        successfulSources.push(data.name);
+        allArticles.push(...data.articles);
+      }
+    }
+
+    const articles = mergeDuplicates(allArticles);
+
+    articles.sort((a, b) => {
+      const dateA = a.published
+        ? new Date(a.published).getTime()
+        : 0;
+
+      const dateB = b.published
+        ? new Date(b.published).getTime()
+        : 0;
+
+      return dateB - dateA;
+    });
+
+    const now = new Date();
+
+    return res.status(200).json({
+      top: articles.slice(0, 12),
+      more: articles.slice(12, 72),
+
+      sourcesConfigured: SOURCES.length,
+      sourcesWorking: successfulSources.length,
+
+      workingSources: successfulSources,
+
+      date: now.toLocaleDateString('bn-BD', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }),
+
+      total: articles.length,
+      updatedAt: now.toISOString(),
+
+      note:
+        successfulSources.length === 0
+          ? 'কোনো সংবাদ উৎস থেকে তথ্য পাওয়া যায়নি।'
+          : successfulSources.length < SOURCES.length
+            ? 'কিছু সংবাদ উৎস সাময়িকভাবে কাজ করছে না।'
+            : null
+    });
+
+  } catch (error) {
+    console.error('News API Error:', error);
+
+    return res.status(500).json({
+      error: 'News server failed',
+      message: 'সংবাদ সংগ্রহ করতে সমস্যা হয়েছে।'
+    });
+  }
+}
