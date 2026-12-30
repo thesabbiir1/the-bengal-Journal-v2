@@ -665,7 +665,6 @@ export default async function handler(req, res) {
       return age >= 0 && age <= 24;
     });
     const yesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 86400000));
-    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
     const yesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === yesterdayDate);
     const dayBeforeYesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === dayBeforeYesterdayDate);
     const todayNews = sortBanglaFirst(todayArticles, sortLatest).slice(0,50);
