@@ -10,13 +10,17 @@ const parser = new Parser({
 
 const TZ = 'Asia/Dhaka';
 
+// Keep a short in-memory cache on warm serverless instances.
+let cachedPayload = null;
+let cachedUntil = 0;
+
 // ==========================================
 // 1. NEWS SOURCES
 // ==========================================
 
 const SOURCE_LIST = [
   // Bangladesh — Bangla-first publishers
-  { name:'Prothom Alo', domain:'prothomalo.com', type:'bangladesh', feeds:['https://www.prothomalo.com/stories.rss','https://prod-qt-images.s3.amazonaws.com/production/prothomalo-bangla/feed.xml'] },
+  { name:'Prothom Alo', domain:'prothomalo.com', type:'bangladesh', feeds:['https://www.prothomalo.com/feed/','https://www.prothomalo.com/stories.rss','https://prod-qt-images.s3.amazonaws.com/production/prothomalo-bangla/feed.xml'] },
   { name:'Bangladesh Pratidin', domain:'bd-pratidin.com', type:'bangladesh', feeds:['https://www.bd-pratidin.com/rss.xml'] },
   { name:'Jugantor', domain:'jugantor.com', type:'bangladesh', feeds:['https://www.jugantor.com/feed/rss.xml','https://www.jugantor.com/rss.xml'] },
   { name:'Kaler Kantho', domain:'kalerkantho.com', type:'bangladesh', feeds:['https://www.kalerkantho.com/rss.xml'] },
@@ -31,28 +35,29 @@ const SOURCE_LIST = [
   { name:'Daily Naya Diganta', domain:'dailynayadiganta.com', type:'bangladesh', feeds:['https://www.dailynayadiganta.com/rss.xml'] },
   { name:'Kalbela', domain:'kalbela.com', type:'bangladesh', feeds:['https://www.kalbela.com/feed'] },
   { name:'Bangla Tribune', domain:'banglatribune.com', type:'bangladesh', feeds:['https://www.banglatribune.com/feed/'] },
-  { name:'Dhaka Post', domain:'dhakapost.com', type:'bangladesh', feeds:['https://www.dhakapost.com/rss.xml'] },
+  { name:'Dhaka Post', domain:'dhakapost.com', type:'bangladesh', feeds:['https://www.dhakapost.com/feed','https://www.dhakapost.com/rss.xml'] },
   { name:'Jago News 24', domain:'jagonews24.com', type:'bangladesh', feeds:['https://www.jagonews24.com/rss/rss.xml'] },
   { name:'RisingBD', domain:'risingbd.com', type:'bangladesh', feeds:['https://www.risingbd.com/rss/rss.xml'] },
   { name:'Sarabangla', domain:'sarabangla.net', type:'bangladesh', feeds:['https://sarabangla.net/feed/'] },
-  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/news/rss.xml'] },
-  { name:'Dhaka Tribune', domain:'dhakatribune.com', type:'bangladesh', feeds:['https://www.dhakatribune.com/feed'] },
-  { name:'bdnews24.com', domain:'bdnews24.com', type:'bangladesh', feeds:['https://prod-qt-images.s3.amazonaws.com/production/bdnews24-english/feed.xml'] },
-  { name:'The Business Standard', domain:'tbsnews.net', type:'bangladesh', feeds:['https://www.tbsnews.net/top-news/rss.xml','https://www.tbsnews.net/rss.xml'] },
-  { name:'New Age', domain:'newagebd.net', type:'bangladesh', feeds:['https://www.newagebd.net/rss.xml'] },
+  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/feeds/latest','https://www.thedailystar.net/news/rss.xml','https://www.thedailystar.net/rss'] },
+  { name:'Dhaka Tribune', domain:'dhakatribune.com', type:'bangladesh', feeds:['https://www.dhakatribune.com/feed','https://www.dhakatribune.com/rss.xml'] },
+  { name:'bdnews24.com', domain:'bdnews24.com', type:'bangladesh', feeds:['https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true','https://prod-qt-images.s3.amazonaws.com/production/bdnews24-english/feed.xml'] },
+  { name:'The Business Standard', domain:'tbsnews.net', type:'bangladesh', feeds:['https://www.tbsnews.net/feed','https://www.tbsnews.net/top-news/rss.xml','https://www.tbsnews.net/rss.xml'] },
+  { name:'New Age', domain:'newagebd.net', type:'bangladesh', feeds:['https://www.newagebd.net/feed','https://www.newagebd.net/rss.xml'] },
   { name:'The Financial Express', domain:'thefinancialexpress.com.bd', type:'bangladesh', feeds:['https://thefinancialexpress.com.bd/feed'] },
-  { name:'BSS News', domain:'bssnews.net', type:'bangladesh', feeds:['https://www.bssnews.net/rss.xml'] },
-  { name:'UNB', domain:'unb.com.bd', type:'bangladesh', feeds:['https://unb.com.bd/rss.xml'] },
+  { name:'BSS News', domain:'bssnews.net', type:'bangladesh', feeds:['https://www.bssnews.net/rss.xml','https://www.bssnews.net/feed'] },
+  { name:'UNB', domain:'unb.com.bd', type:'bangladesh', feeds:['https://unb.com.bd/feed','https://unb.com.bd/rss.xml'] },
   { name:'Daily Observer', domain:'observerbd.com', type:'bangladesh', feeds:['http://observerbd.com/rss.php','https://www.observerbd.com/rss.xml'] },
   { name:'Dhaka Mail', domain:'dhakamail.com', type:'bangladesh', feeds:['https://dhakamail.com/feed'] },
   { name:'Somoy News', domain:'somoynews.tv', type:'bangladesh', feeds:['https://www.somoynews.tv/rss.xml'] },
 
   { name:'Bangla News 24', domain:'banglanews24.com', type:'bangladesh', feeds:['https://www.banglanews24.com/rss/rss.xml'] },
-  { name:'BD24Live', domain:'bd24live.com', type:'bangladesh', feeds:['https://www.bd24live.com/feed'] },
+  { name:'BD24Live', domain:'bd24live.com', type:'bangladesh', feeds:['https://www.bd24live.com/feed','https://www.bd24live.com/bangla/feed'] },
   { name:'Barta24', domain:'barta24.com', type:'bangladesh', feeds:['https://barta24.com/feed/'] },
+  { name:'Shomoyer Alo', domain:'shomoyeralo.com', type:'bangladesh', feeds:['https://www.shomoyeralo.com/rss','https://shomoyeralo.com/rss'] },
   { name:'BBC News Bangla', domain:'bbc.com/bengali', type:'international', feeds:['https://feeds.bbci.co.uk/bengali/rss.xml'] },
   { name:'Jamuna TV', domain:'youtube.com', type:'bangladesh', feeds:['https://www.youtube.com/feeds/videos.xml?channel_id=UCN6sm8iHiPd0cnoUardDAnw'] },
-  { name:'BBC Sport Cricket', domain:'bbc.com/sport/cricket', type:'international', feeds:['https://feeds.bbci.co.uk/sport/cricket/rss.xml'] },
+  { name:'BBC Sport Cricket', domain:'bbc.com/sport/cricket', type:'international', feeds:['https://feeds.bbci.co.uk/sport/cricket/rss.xml','https://feeds.bbci.co.uk/sport/rss.xml'] },
 
   // International — global, business, science and sport
   { name:'BBC News', domain:'bbc.com', type:'international', feeds:['https://feeds.bbci.co.uk/news/world/rss.xml'] },
@@ -72,9 +77,9 @@ const SOURCE_LIST = [
   { name:'Financial Times', domain:'ft.com', type:'international', feeds:['https://www.ft.com/world?format=rss'] },
   { name:'The Verge', domain:'theverge.com', type:'international', feeds:['https://www.theverge.com/rss/index.xml'] },
   { name:'ScienceDaily', domain:'sciencedaily.com', type:'international', feeds:['https://www.sciencedaily.com/rss/all.xml'] },
-  { name:'ESPN', domain:'espn.com', type:'international', feeds:['https://www.espn.com/espn/rss/news'] },
-  { name:'Sky Sports', domain:'skysports.com', type:'international', feeds:['https://www.skysports.com/rss/12040'] },
-  { name:'ICC Cricket', domain:'icc-cricket.com', type:'international', feeds:['https://www.icc-cricket.com/rss'] }
+  { name:'ESPN', domain:'espn.com', type:'international', feeds:['https://www.espn.com/espn/rss/news','https://www.espn.com/espn/rss/soccer/news'] },
+  { name:'Sky Sports', domain:'skysports.com', type:'international', feeds:['https://www.skysports.com/rss/12040','https://www.skysports.com/rss/11095','https://www.skysports.com/rss/12123'] },
+  { name:'ICC Cricket', domain:'icc-cricket.com', type:'international', feeds:['https://www.icc-cricket.com/rss','https://www.cricinfo.com/rss/content/story/feeds/0.xml'] }
 ];
 const SOURCES = SOURCE_LIST;
 
@@ -83,6 +88,15 @@ const SOURCES = SOURCE_LIST;
 // ==========================================
 
 function cleanText(value = '') {
+  // RSS parsers may return namespaced fields as objects rather than strings.
+  // Extract their textual payload safely instead of coercing an object to String.
+  if (value == null) return '';
+  if (Array.isArray(value)) value = value.map(cleanText).filter(Boolean).join(' ');
+  else if (typeof value === 'object') {
+    value = value.value ?? value._ ?? value['#text'] ?? value.content ?? value.text ?? '';
+    if (typeof value === 'object') return cleanText(value);
+  }
+
   return String(value)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -112,14 +126,20 @@ function safeHttpUrl(value) {
   }
 }
 
-function googleFallback(source) {
-  const query = encodeURIComponent(`site:${source.domain}`);
-
-  if (source.type === 'international') {
-    return `https://news.google.com/rss/search?q=${query}&hl=en&gl=US&ceid=US:en`;
-  }
-
-  return `https://news.google.com/rss/search?q=${query}&hl=bn&gl=BD&ceid=BD:bn`;
+function googleFallbacks(source) {
+  const language = source.type === 'international'
+    ? { hl:'en', gl:'US', ceid:'US:en' }
+    : { hl:'bn', gl:'BD', ceid:'BD:bn' };
+  const queries = [
+    `site:${source.domain}`,
+    `"${source.name}" news`,
+    source.type === 'international'
+      ? `${source.name} latest news`
+      : `${source.name} বাংলাদেশ খবর`
+  ];
+  return queries.map(query =>
+    `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${language.hl}&gl=${language.gl}&ceid=${language.ceid}`
+  );
 }
 
 // ==========================================
@@ -150,15 +170,24 @@ async function readFeed(feedUrl, source) {
   return (feed.items || []).map(item => {
     const title = cleanText(item.title);
 
+    const mediaGroup = item['media:group'] || item.mediaGroup || null;
+    const mediaDescription = Array.isArray(mediaGroup)
+      ? mediaGroup.map(group => group?.['media:description'] ?? group?.mediaDescription ?? '').filter(Boolean)
+      : (mediaGroup?.['media:description'] ?? mediaGroup?.mediaDescription ?? '');
+
     const summaryCandidates = [
       item.contentSnippet,
       item['content:encoded'],
       item.summary,
       item.description,
-      item.content
+      item.content,
+      item['media:description'],
+      mediaDescription,
+      item['itunes:summary'],
+      item['dc:description']
     ]
       .map(cleanText)
-      .filter(text => text.length >= 25 && normalizeTitle(text) !== normalizeTitle(title))
+      .filter(text => text.length >= 20 && normalizeTitle(text) !== normalizeTitle(title))
       .sort((a,b) => b.length - a.length);
     const summary = summaryCandidates[0] || '';
 
@@ -178,7 +207,7 @@ async function readFeed(feedUrl, source) {
       title.length < 5 ||
       !url ||
       !summary ||
-      summary.length < 40 || normalizeTitle(summary) === normalizeTitle(title)
+      summary.length < 20 || normalizeTitle(summary) === normalizeTitle(title)
     ) {
       return null;
     }
@@ -203,10 +232,10 @@ async function readFeed(feedUrl, source) {
 // ==========================================
 
 async function fetchSource(source) {
-  const urls = [
-    ...source.feeds,
-    googleFallback(source)
-  ];
+  // Try publisher feeds first, then several Google News RSS discovery queries.
+  // This gives blocked or retired publisher feeds a replacement path without
+  // silently relabelling another publisher's articles as the original source.
+  const urls = [...new Set([...source.feeds, ...googleFallbacks(source)])];
 
   try {
     const result = await Promise.any(
@@ -251,6 +280,98 @@ async function fetchSource(source) {
         .slice(0, 240)
     };
   }
+}
+
+// ==========================================
+// 4B. AGGREGATED PUBLISHER DISCOVERY FALLBACK
+// ==========================================
+
+// Publisher RSS endpoints are frequently blocked by hosting-provider IPs.
+// Two low-volume Google News feeds provide a shared fallback; stories are
+// attributed only when Google identifies a publisher matching our registry.
+async function fetchAggregateGoogleSources(archiveDate) {
+  const feeds = [
+    'https://news.google.com/rss/search?q=Bangladesh%20when%3A7d&hl=en&gl=BD&ceid=BD%3Aen',
+    'https://news.google.com/rss/search?q=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20when%3A7d&hl=bn&gl=BD&ceid=BD%3Abn'
+  ];
+
+  // Request a date-bounded archive for the third Last 72 Hours edition.
+  // Google News' after/before operators use an exclusive upper date, so
+  // add one day to before: to include the requested Bangladesh calendar day.
+  if (archiveDate) {
+    const [year, month, day] = archiveDate.split('-').map(Number);
+    const nextDay = new Date(Date.UTC(year, month - 1, day + 1));
+    const beforeDate = nextDay.toISOString().slice(0, 10);
+    const range = `after:${archiveDate} before:${beforeDate}`;
+    feeds.push(
+      `https://news.google.com/rss/search?q=${encodeURIComponent(`Bangladesh ${range}`)}&hl=en&gl=BD&ceid=BD:en`,
+      `https://news.google.com/rss/search?q=${encodeURIComponent(`বাংলাদেশ ${range}`)}&hl=bn&gl=BD&ceid=BD:bn`
+    );
+  }
+  const grouped = new Map();
+
+  const parsedFeeds = await Promise.allSettled(feeds.map(async feedUrl => {
+    const response = await fetch(feedUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; TheBengalJournal/4.0)',
+        'Accept': 'application/rss+xml, application/xml, text/xml, */*'
+      },
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!response.ok) throw new Error(`Google News HTTP ${response.status}`);
+    const xml = await response.text();
+    if (!/<(rss|feed|rdf:RDF)(\\s|>)/i.test(xml)) throw new Error('Invalid aggregate RSS');
+    return parser.parseString(xml);
+  }));
+
+  for (const result of parsedFeeds) {
+    if (result.status !== 'fulfilled') continue;
+    for (const item of result.value.items || []) {
+      const publisher = cleanText(item.source || item['dc:creator'] || '');
+      const sourceUrl = item.source?.$?.url || '';
+      const publisherHost = (() => {
+        try { return new URL(sourceUrl).hostname.replace(/^www\\./, ''); }
+        catch { return ''; }
+      })();
+      const matched = SOURCES.find(source => {
+        if (source.type !== 'bangladesh') return false;
+        const name = normalizeTitle(source.name);
+        const label = normalizeTitle(publisher);
+        const domain = source.domain.replace(/^www\\./, '').split('/')[0];
+        return (label && (label === name || label.includes(name) || name.includes(label))) ||
+          (publisherHost && (publisherHost === domain || publisherHost.endsWith('.' + domain)));
+      });
+      if (!matched) continue;
+
+      const title = cleanText(item.title);
+      const summary = [
+        item.contentSnippet,
+        item.summary,
+        item.description,
+        item.content,
+        item['content:encoded']
+      ].map(cleanText).filter(value => value.length >= 20 && normalizeTitle(value) !== normalizeTitle(title))
+       .sort((a, b) => b.length - a.length)[0] || '';
+      const url = safeHttpUrl(item.link || '');
+      if (!title || !summary || !url) continue;
+
+      const dateValue = item.isoDate || item.pubDate || item.date || null;
+      const parsedDate = dateValue ? new Date(dateValue) : null;
+      const article = {
+        title,
+        summary: summary.slice(0, 520),
+        url,
+        published: parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : null,
+        source: matched.name,
+        sources: [matched.name],
+        sourceType: matched.type
+      };
+      if (!grouped.has(matched.name)) grouped.set(matched.name, []);
+      grouped.get(matched.name).push(article);
+    }
+  }
+
+  return grouped;
 }
 
 // ==========================================
@@ -376,6 +497,12 @@ function isBanglaArticle(article) {
   return /[\u0980-\u09FF]/.test(`${article.title || ''} ${article.summary || ''}`);
 }
 
+function sortBanglaFirst(items, latestComparator) {
+  return [...items].sort((a, b) =>
+    Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || latestComparator(a, b)
+  );
+}
+
 
 // ==========================================
 // 7. IMPORTANCE RANKING
@@ -458,8 +585,12 @@ export const config = {
 };
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=60');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (cachedPayload && Date.now() < cachedUntil) {
+    return res.status(200).json(cachedPayload);
+  }
 
   if (req.method !== 'GET') {
     return res.status(405).json({
@@ -468,11 +599,40 @@ export default async function handler(req, res) {
   }
 
   try {
+    const now = new Date();
+    const nowMs = now.getTime();
+    const today = dhakaDate(now);
+    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
+
+    // Start the dated archive request alongside the publisher RSS batches.
+    // This avoids adding its full network latency after all source requests.
+    const aggregatePromise = fetchAggregateGoogleSources(dayBeforeYesterdayDate);
+
     // Fetch in bounded batches to keep the 56-source edition within server limits.
     const results = [];
     for (let i = 0; i < SOURCES.length; i += 20) {
       const batch = await Promise.all(SOURCES.slice(i, i + 20).map(fetchSource));
       results.push(...batch);
+    }
+
+    // Use shared Google News feeds to backfill publishers whose own RSS
+    // endpoints are blocked, and explicitly retrieve the older calendar day.
+    const aggregateByPublisher = await aggregatePromise;
+    for (const result of results) {
+      const fallbackArticles = aggregateByPublisher.get(result.name) || [];
+      if (!fallbackArticles.length) continue;
+
+      if (result.success) {
+        // Keep publisher-feed coverage, but supplement it with Google News
+        // results so older calendar-day sections are not limited to the
+        // short rolling window exposed by some publisher RSS feeds.
+        result.articles = [...result.articles, ...fallbackArticles];
+      } else {
+        result.success = true;
+        result.feed = 'Google News aggregate fallback';
+        result.articles = fallbackArticles;
+        result.error = null;
+      }
     }
 
     // Collect all available articles.
@@ -481,10 +641,6 @@ export default async function handler(req, res) {
     );
 
     const articles = mergeDuplicates(allArticles);
-
-    const now = new Date();
-    const nowMs = now.getTime();
-    const today = dhakaDate(now);
 
     // Add category and importance.
     for (const article of articles) {
@@ -502,28 +658,35 @@ export default async function handler(req, res) {
 
     const top20 = articles
       .filter(article => !article.published || (nowMs - new Date(article.published).getTime()) <= 48 * 3600000)
-      .sort((a,b) => b.importance - a.importance || sortLatest(a,b))
+      .sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || b.importance - a.importance || sortLatest(a,b))
       .slice(0,20);
-    const todayNews = nationalArticles
-      .filter(article => dateInDhaka(article.published) === today)
-      .sort(sortLatest).slice(0,50);
-    const todayTop = nationalArticles
-      .filter(article => dateInDhaka(article.published) === today)
-      .sort((a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
-    const recent = nationalArticles.slice(0,50);
-    const international = internationalArticles.slice(0,50);
+    // Last 72 Hours is split into three Dhaka calendar-day sections.
+    // Today remains a rolling 24-hour window; the other two sections are
+    // the complete previous Dhaka calendar days.
+    const todayArticles = nationalArticles.filter(article => {
+      if (!article.published) return false;
+      const age = (nowMs - new Date(article.published).getTime()) / 3600000;
+      return age >= 0 && age <= 24;
+    });
+    const yesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 86400000));
+    const yesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === yesterdayDate);
+    const dayBeforeYesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === dayBeforeYesterdayDate);
+    const todayNews = sortBanglaFirst(todayArticles, sortLatest).slice(0,50);
+    const yesterdayNews = sortBanglaFirst(yesterdayArticles, sortLatest).slice(0,50);
+    const dayBeforeYesterdayNews = sortBanglaFirst(dayBeforeYesterdayArticles, sortLatest).slice(0,50);
+    const todayTop = sortBanglaFirst(todayArticles, (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
+    const recent = sortBanglaFirst([...todayArticles, ...yesterdayArticles, ...dayBeforeYesterdayArticles], sortLatest).slice(0,150);
+    const international = sortBanglaFirst(internationalArticles, sortLatest).slice(0,50);
 
     const categoryKeys = ['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology'];
     const categories = Object.fromEntries(categoryKeys.map(key => {
-      const matching = articles.filter(article => article.category === key).sort(sortLatest);
+      const matching = sortBanglaFirst(articles.filter(article => article.category === key), sortLatest);
       if (key === 'Cricket' || key === 'Football') {
-        matching.sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || sortLatest(a,b));
+        // sortBanglaFirst already prioritizes Bangla headlines.
       }
       return [key, matching.slice(0,60)];
     }));
-    const continental = internationalArticles
-      .map(article => ({...article, category:'Continental News'}))
-      .sort(sortLatest).slice(0,60);
+    const continental = sortBanglaFirst(internationalArticles.map(article => ({...article, category:'Continental News'})), sortLatest).slice(0,60);
 
     // Source diagnostics.
     const sourceDiagnostics = results.map(result => ({
@@ -540,9 +703,11 @@ export default async function handler(req, res) {
       .map(result => result.name);
 
     // Final response.
-    return res.status(200).json({
+    const payload = {
       top20,
       today: todayNews,
+      yesterday: yesterdayNews,
+      dayBeforeYesterday: dayBeforeYesterdayNews,
       todayTop,
       recent,
       international,
@@ -573,7 +738,10 @@ export default async function handler(req, res) {
       }),
 
       updatedAt: now.toISOString()
-    });
+    };
+    cachedPayload = payload;
+    cachedUntil = Date.now() + 5 * 60 * 1000;
+    return res.status(200).json(payload);
 
   } catch (error) {
     console.error('News API Error:', error);

@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Bodoni+Moda:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -25,7 +25,7 @@
 --soft:#f7f7f6;
 --accent:#843d32;
 --serif:'Playfair Display',Georgia,serif;
---masthead-serif:'Bodoni Moda','Times New Roman',serif;
+--masthead-serif:'Playfair Display',Georgia,serif;
 --bangla:'Noto Serif Bengali',serif;
 --sans:'Inter',Arial,sans-serif
 }
@@ -229,13 +229,13 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 <div class="masthead-label">An Independent News Digest</div>
 <h1>The Bengal Journal</h1>
 <div class="masthead-credit">A Personal Editorial Initiative by SabBir</div>
-<p>Your Daily Window to Bangladesh and the World</p>
+
 </header>
 
 <nav aria-label="Main news navigation">
 <a href="#top20-tab" class="active" aria-current="page" data-tab-link="top20">Top 20 News</a>
 <a href="#today-tab" data-tab-link="today">Today</a>
-<a href="#recent-tab" data-tab-link="recent">Recent</a>
+<a href="#recent-tab" data-tab-link="recent">Last 72 Hours</a>
 <a href="#international-tab" data-tab-link="international">International</a>
 </nav>
 
@@ -282,8 +282,15 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 </section>
 
 <section class="tab-panel" id="recent-panel" role="tabpanel" aria-labelledby="recent-tab" hidden>
-<div class="section-heading"><h2>সর্বশেষ সংবাদ</h2><span>RECENT · LATEST FIRST</span></div>
-<div id="recent-content" class="message">সংবাদ লোড হচ্ছে…</div>
+<div class="section-heading"><h2>Last 72 Hours</h2><span>THREE DAILY EDITIONS · BANGLADESH TIME</span></div>
+<div class="tabs recent-subtabs" role="tablist" aria-label="Last 72 Hours editions">
+<button class="tab-button active" type="button" data-recent-period="today" role="tab" aria-selected="true">Today (24h)</button>
+<button class="tab-button" type="button" data-recent-period="yesterday" role="tab" aria-selected="false">Yesterday</button>
+<button class="tab-button" type="button" data-recent-period="dayBeforeYesterday" role="tab" aria-selected="false">The Day Before Yesterday</button>
+</div>
+<div id="recent-today-content" class="message">সংবাদ লোড হচ্ছে…</div>
+<div id="recent-yesterday-content" class="message" hidden></div>
+<div id="recent-dayBeforeYesterday-content" class="message" hidden></div>
 </section>
 
 <section class="tab-panel" id="international-panel" role="tabpanel" aria-labelledby="international-tab" hidden>
@@ -484,7 +491,7 @@ link.classList.toggle('active',active);
 if(active) link.setAttribute('aria-current','page');
 else link.removeAttribute('aria-current');
 });
-document.querySelectorAll('.tab-button').forEach(button=>{
+document.querySelectorAll('.tab-button[data-tab]').forEach(button=>{
 const active=button.dataset.tab===name;
 button.classList.toggle('active',active);
 button.setAttribute('aria-selected',String(active));
@@ -497,12 +504,27 @@ panel.hidden=panel.id!==panelId;
 });
 }
 
-document.querySelectorAll('.tab-button').forEach(button=>{
+document.querySelectorAll('.tab-button[data-tab]').forEach(button=>{
 button.addEventListener('click',()=>selectTab(button.dataset.tab));
 });
 
 document.querySelectorAll('[data-tab-link]').forEach(link=>{
 link.addEventListener('click',()=>selectTab(link.dataset.tabLink));
+});
+
+document.querySelectorAll('[data-recent-period]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const period=button.dataset.recentPeriod;
+    document.querySelectorAll('[data-recent-period]').forEach(item=>{
+      const active=item===button;
+      item.classList.toggle('active',active);
+      item.setAttribute('aria-selected',String(active));
+    });
+    ['today','yesterday','dayBeforeYesterday'].forEach(key=>{
+      const panel=document.getElementById(`recent-${key}-content`);
+      panel.hidden=key!==period;
+    });
+  });
 });
 
 async function load(){
@@ -521,7 +543,10 @@ const data=await response.json();
 
 const topCount=renderGrouped('top20-content',data.top20||data.todayTop||[],'Top stories are not available yet.');
 const todayCount=renderGrouped('today-content',data.today||data.todayTop||[],'আজকের উপযুক্ত সংবাদ পাওয়া যায়নি।');
-const recentCount=renderGrouped('recent-content',data.recent||data.more||[],'সাম্প্রতিক সংবাদ পাওয়া যায়নি।');
+const recentTodayCount=renderGrouped('recent-today-content',data.today||data.todayTop||[],'আজকের ২৪ ঘণ্টার সংবাদ পাওয়া যায়নি।');
+const recentYesterdayCount=renderGrouped('recent-yesterday-content',data.yesterday||[],'গতকালের সংবাদ পাওয়া যায়নি।');
+const recentDayBeforeCount=renderGrouped('recent-dayBeforeYesterday-content',data.dayBeforeYesterday||[],'তার আগের দিনের সংবাদ পাওয়া যায়নি।');
+const recentCount=recentTodayCount+recentYesterdayCount+recentDayBeforeCount;
 const internationalCount=renderGrouped('international-content',data.international||[],'International news is currently unavailable.');
 
 CATEGORY_TABS.forEach((category,index)=>{
@@ -533,7 +558,7 @@ document.getElementById('today').textContent=
 data.date?`TODAY · ${data.date}`:"TODAY'S EDITION";
 
 document.getElementById('count').textContent=
-`Top 20 ${topCount} · Today ${todayCount} · Recent ${recentCount} · International ${internationalCount}`;
+`Top 20 ${topCount} · Today (24h) ${todayCount} · Last 72 Hours ${recentCount} · International ${internationalCount}`;
 
 const updated=data.updatedAt?new Date(data.updatedAt):null;
 
@@ -559,7 +584,9 @@ message.textContent=
 document.getElementById('today-content').innerHTML=
 '<div class="message">সংবাদ লোড করা সম্ভব হয়নি। পরে আবার চেষ্টা করুন।</div>';
 
-document.getElementById('recent-content').innerHTML='';
+['today','yesterday','dayBeforeYesterday'].forEach(key=>{
+document.getElementById(`recent-${key}-content`).innerHTML='';
+});
 document.getElementById('international-content').innerHTML='';
 
 document.getElementById('count').textContent='সংবাদ পাওয়া যাচ্ছে না';
