@@ -599,6 +599,15 @@ export default async function handler(req, res) {
   }
 
   try {
+    const now = new Date();
+    const nowMs = now.getTime();
+    const today = dhakaDate(now);
+    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
+
+    // Start the dated archive request alongside the publisher RSS batches.
+    // This avoids adding its full network latency after all source requests.
+    const aggregatePromise = fetchAggregateGoogleSources(dayBeforeYesterdayDate);
+
     // Fetch in bounded batches to keep the 56-source edition within server limits.
     const results = [];
     for (let i = 0; i < SOURCES.length; i += 20) {
@@ -606,14 +615,9 @@ export default async function handler(req, res) {
       results.push(...batch);
     }
 
-    const now = new Date();
-    const nowMs = now.getTime();
-    const today = dhakaDate(now);
-    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
-
     // Use shared Google News feeds to backfill publishers whose own RSS
     // endpoints are blocked, and explicitly retrieve the older calendar day.
-    const aggregateByPublisher = await fetchAggregateGoogleSources(dayBeforeYesterdayDate);
+    const aggregateByPublisher = await aggregatePromise;
     for (const result of results) {
       const fallbackArticles = aggregateByPublisher.get(result.name) || [];
       if (!fallbackArticles.length) continue;
