@@ -349,13 +349,11 @@ const CATEGORY_RULES = [
   ['Technology', /প্রযুক্তি|কৃত্রিম বুদ্ধিমত্তা|এআই|সাইবার|সফটওয়্যার|স্মার্টফোন|চিপ|রোবট|ইন্টারনেট|\bartificial intelligence\b|\btechnology\b|\btech\b|\bcyber\b|\bsoftware\b|\bsmartphone\b|\bchip(s)?\b|\brobot(s)?\b|\binternet\b|\bstartup(s)?\b|\bapp(s)?\b|\bsemiconductor(s)?\b/i]
 ];
 function categorize(article) {
+  // Use the headline as the primary classification signal.
+  // RSS summaries can mention unrelated topics and create false positives.
   const title = article.title || '';
-  const summary = article.summary || '';
   for (const [category, pattern] of CATEGORY_RULES) {
     if (pattern.test(title)) return category;
-  }
-  for (const [category, pattern] of CATEGORY_RULES) {
-    if (pattern.test(summary)) return category;
   }
   return article.sourceType === 'international' ? 'Continental News' : 'National';
 }
