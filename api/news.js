@@ -149,14 +149,17 @@ async function readFeed(feedUrl, source) {
   return (feed.items || []).map(item => {
     const title = cleanText(item.title);
 
-    const summary = cleanText(
-      item.contentSnippet ||
-      item['content:encoded'] ||
-      item.summary ||
-      item.description ||
-      item.content ||
-      ''
-    );
+    const summaryCandidates = [
+      item.contentSnippet,
+      item['content:encoded'],
+      item.summary,
+      item.description,
+      item.content
+    ]
+      .map(cleanText)
+      .filter(text => text.length >= 40 && normalizeTitle(text) !== normalizeTitle(title))
+      .sort((a,b) => b.length - a.length);
+    const summary = summaryCandidates[0] || '';
 
     const url = safeHttpUrl(item.link || item.guid || '');
 
@@ -457,10 +460,12 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Fetch all 24 sources concurrently.
-    const results = await Promise.all(
-      SOURCES.map(fetchSource)
-    );
+    // Fetch in bounded batches to keep the 56-source edition within server limits.
+    const results = [];
+    for (let i = 0; i < SOURCES.length; i += 20) {
+      const batch = await Promise.all(SOURCES.slice(i, i + 20).map(fetchSource));
+      results.push(...batch);
+    }
 
     // Collect all available articles.
     const allArticles = results.flatMap(
