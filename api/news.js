@@ -636,22 +636,23 @@ export default async function handler(req, res) {
       .filter(article => !article.published || (nowMs - new Date(article.published).getTime()) <= 48 * 3600000)
       .sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || b.importance - a.importance || sortLatest(a,b))
       .slice(0,20);
-    // Use rolling 24-hour windows in Asia/Dhaka time:
-    // Today = 0–24 hours; Last 72 Hours = the two preceding 24-hour blocks (24–72 hours).
-    const articleAgeHours = article => article.published
-      ? (nowMs - new Date(article.published).getTime()) / 3600000
-      : null;
+    // Last 72 Hours is split into three Dhaka calendar-day sections.
+    // Today remains a rolling 24-hour window; the other two sections are
+    // the complete previous Dhaka calendar days.
     const todayArticles = nationalArticles.filter(article => {
-      const age = articleAgeHours(article);
-      return age !== null && age >= 0 && age <= 24;
+      if (!article.published) return false;
+      const age = (nowMs - new Date(article.published).getTime()) / 3600000;
+      return age >= 0 && age <= 24;
     });
-    const previous48Hours = nationalArticles.filter(article => {
-      const age = articleAgeHours(article);
-      return age !== null && age > 24 && age <= 72;
-    });
+    const yesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 86400000));
+    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
+    const yesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === yesterdayDate);
+    const dayBeforeYesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === dayBeforeYesterdayDate);
     const todayNews = sortBanglaFirst(todayArticles, sortLatest).slice(0,50);
+    const yesterdayNews = sortBanglaFirst(yesterdayArticles, sortLatest).slice(0,50);
+    const dayBeforeYesterdayNews = sortBanglaFirst(dayBeforeYesterdayArticles, sortLatest).slice(0,50);
     const todayTop = sortBanglaFirst(todayArticles, (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
-    const recent = sortBanglaFirst(previous48Hours, sortLatest).slice(0,50);
+    const recent = sortBanglaFirst([...todayArticles, ...yesterdayArticles, ...dayBeforeYesterdayArticles], sortLatest).slice(0,150);
     const international = sortBanglaFirst(internationalArticles, sortLatest).slice(0,50);
 
     const categoryKeys = ['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology'];
@@ -682,6 +683,8 @@ export default async function handler(req, res) {
     const payload = {
       top20,
       today: todayNews,
+      yesterday: yesterdayNews,
+      dayBeforeYesterday: dayBeforeYesterdayNews,
       todayTop,
       recent,
       international,
