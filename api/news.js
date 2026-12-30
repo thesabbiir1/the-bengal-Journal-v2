@@ -10,6 +10,10 @@ const parser = new Parser({
 
 const TZ = 'Asia/Dhaka';
 
+// Keep a short in-memory cache on warm serverless instances.
+let cachedPayload = null;
+let cachedUntil = 0;
+
 // ==========================================
 // 1. NEWS SOURCES
 // ==========================================
@@ -269,6 +273,84 @@ async function fetchSource(source) {
 }
 
 // ==========================================
+// 4B. AGGREGATED PUBLISHER DISCOVERY FALLBACK
+// ==========================================
+
+// Publisher RSS endpoints are frequently blocked by hosting-provider IPs.
+// Two low-volume Google News feeds provide a shared fallback; stories are
+// attributed only when Google identifies a publisher matching our registry.
+async function fetchAggregateGoogleSources() {
+  const feeds = [
+    'https://news.google.com/rss/search?q=Bangladesh%20when%3A7d&hl=en&gl=BD&ceid=BD%3Aen',
+    'https://news.google.com/rss/search?q=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20when%3A7d&hl=bn&gl=BD&ceid=BD%3Abn'
+  ];
+  const grouped = new Map();
+
+  const parsedFeeds = await Promise.allSettled(feeds.map(async feedUrl => {
+    const response = await fetch(feedUrl, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; TheBengalJournal/4.0)',
+        'Accept': 'application/rss+xml, application/xml, text/xml, */*'
+      },
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!response.ok) throw new Error(`Google News HTTP ${response.status}`);
+    const xml = await response.text();
+    if (!/<(rss|feed|rdf:RDF)(\\s|>)/i.test(xml)) throw new Error('Invalid aggregate RSS');
+    return parser.parseString(xml);
+  }));
+
+  for (const result of parsedFeeds) {
+    if (result.status !== 'fulfilled') continue;
+    for (const item of result.value.items || []) {
+      const publisher = cleanText(item.source || item['dc:creator'] || '');
+      const sourceUrl = item.source?.$?.url || '';
+      const publisherHost = (() => {
+        try { return new URL(sourceUrl).hostname.replace(/^www\\./, ''); }
+        catch { return ''; }
+      })();
+      const matched = SOURCES.find(source => {
+        if (source.type !== 'bangladesh') return false;
+        const name = normalizeTitle(source.name);
+        const label = normalizeTitle(publisher);
+        const domain = source.domain.replace(/^www\\./, '').split('/')[0];
+        return (label && (label === name || label.includes(name) || name.includes(label))) ||
+          (publisherHost && (publisherHost === domain || publisherHost.endsWith('.' + domain)));
+      });
+      if (!matched) continue;
+
+      const title = cleanText(item.title);
+      const summary = [
+        item.contentSnippet,
+        item.summary,
+        item.description,
+        item.content,
+        item['content:encoded']
+      ].map(cleanText).filter(value => value.length >= 20 && normalizeTitle(value) !== normalizeTitle(title))
+       .sort((a, b) => b.length - a.length)[0] || '';
+      const url = safeHttpUrl(item.link || '');
+      if (!title || !summary || !url) continue;
+
+      const dateValue = item.isoDate || item.pubDate || item.date || null;
+      const parsedDate = dateValue ? new Date(dateValue) : null;
+      const article = {
+        title,
+        summary: summary.slice(0, 520),
+        url,
+        published: parsedDate && !Number.isNaN(parsedDate.getTime()) ? parsedDate.toISOString() : null,
+        source: matched.name,
+        sources: [matched.name],
+        sourceType: matched.type
+      };
+      if (!grouped.has(matched.name)) grouped.set(matched.name, []);
+      grouped.get(matched.name).push(article);
+    }
+  }
+
+  return grouped;
+}
+
+// ==========================================
 // 5. DUPLICATE ARTICLE REMOVAL
 // ==========================================
 
@@ -479,8 +561,12 @@ export const config = {
 };
 
 export default async function handler(req, res) {
-  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=60');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+  if (cachedPayload && Date.now() < cachedUntil) {
+    return res.status(200).json(cachedPayload);
+  }
 
   if (req.method !== 'GET') {
     return res.status(405).json({
@@ -494,6 +580,21 @@ export default async function handler(req, res) {
     for (let i = 0; i < SOURCES.length; i += 20) {
       const batch = await Promise.all(SOURCES.slice(i, i + 20).map(fetchSource));
       results.push(...batch);
+    }
+
+    // Use two shared Google News feeds to backfill publishers whose own
+    // RSS endpoints are blocked or unavailable. No publisher is credited
+    // unless the feed metadata identifies it.
+    const aggregateByPublisher = await fetchAggregateGoogleSources();
+    for (const result of results) {
+      if (result.success) continue;
+      const fallbackArticles = aggregateByPublisher.get(result.name) || [];
+      if (fallbackArticles.length) {
+        result.success = true;
+        result.feed = 'Google News aggregate fallback';
+        result.articles = fallbackArticles;
+        result.error = null;
+      }
     }
 
     // Collect all available articles.
@@ -555,7 +656,7 @@ export default async function handler(req, res) {
       .map(result => result.name);
 
     // Final response.
-    return res.status(200).json({
+    const payload = {
       top20,
       today: todayNews,
       todayTop,
@@ -588,7 +689,10 @@ export default async function handler(req, res) {
       }),
 
       updatedAt: now.toISOString()
-    });
+    };
+    cachedPayload = payload;
+    cachedUntil = Date.now() + 5 * 60 * 1000;
+    return res.status(200).json(payload);
 
   } catch (error) {
     console.error('News API Error:', error);
