@@ -202,6 +202,16 @@ nav a{font-size:11px}
 .section-heading h2{font-size:15px}
 .tab-button{padding:9px 11px;font-size:10px}
 }
+
+.explore-heading{
+display:flex;align-items:center;gap:14px;
+margin:25px 0 12px;
+font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
+}
+.explore-heading i{height:1px;background:var(--line);flex:1}
+.explore-tabs{border-bottom:1px solid var(--line);margin:0 0 25px;padding-bottom:16px}
+.main-tabs{margin-bottom:0}
+
 </style>
 </head>
 
@@ -220,10 +230,10 @@ nav a{font-size:11px}
 <p>Your Daily Window to Bangladesh and the World</p>
 </header>
 
-<nav aria-label="News categories">
-<a href="#briefing">প্রচ্ছদ</a>
-<a href="#today-tab" data-tab-link="today">আজকের শীর্ষ সংবাদ</a>
-<a href="#recent-tab" data-tab-link="recent">সাম্প্রতিক</a>
+<nav aria-label="Main news navigation">
+<a href="#top20-tab" data-tab-link="top20">Top 20 News</a>
+<a href="#today-tab" data-tab-link="today">Today</a>
+<a href="#recent-tab" data-tab-link="recent">Recent</a>
 <a href="#international-tab" data-tab-link="international">International</a>
 </nav>
 
@@ -242,83 +252,87 @@ nav a{font-size:11px}
 </p>
 </section>
 
-<div class="tabs" role="tablist" aria-label="সংবাদ বিভাগ">
+<div class="tabs main-tabs" role="tablist" aria-label="Main news tabs">
+<button class="tab-button active" id="top20-tab" role="tab" aria-selected="true" aria-controls="top20-panel" data-tab="top20">Top 20 News</button>
+<button class="tab-button" id="today-tab" role="tab" aria-selected="false" aria-controls="today-panel" data-tab="today">Today</button>
+<button class="tab-button" id="recent-tab" role="tab" aria-selected="false" aria-controls="recent-panel" data-tab="recent">Recent</button>
+<button class="tab-button" id="international-tab" role="tab" aria-selected="false" aria-controls="international-panel" data-tab="international">International</button>
+</div>
 
-<button class="tab-button active"
-id="today-tab" role="tab"
-aria-selected="true"
-aria-controls="today-panel"
-data-tab="today">
-Today Top 20
-</button>
-
-<button class="tab-button"
-id="recent-tab" role="tab"
-aria-selected="false"
-aria-controls="recent-panel"
-data-tab="recent">
-Recent
-</button>
-
-<button class="tab-button"
-id="international-tab" role="tab"
-aria-selected="false"
-aria-controls="international-panel"
-data-tab="international">
-International
-</button>
-
+<div class="explore-heading">
+<span>FOR MORE EXPLORE</span>
+<i></i>
+</div>
+<div class="tabs explore-tabs" role="tablist" aria-label="Explore news categories">
+<button class="tab-button" data-tab="Cricket" role="tab" aria-selected="false">Cricket</button>
+<button class="tab-button" data-tab="Football" role="tab" aria-selected="false">Football</button>
+<button class="tab-button" data-tab="Movies" role="tab" aria-selected="false">Movies</button>
+<button class="tab-button" data-tab="Entertainment" role="tab" aria-selected="false">Entertainment</button>
+<button class="tab-button" data-tab="World Politics" role="tab" aria-selected="false">World Politics</button>
+<button class="tab-button" data-tab="World Economy" role="tab" aria-selected="false">World Economy</button>
+<button class="tab-button" data-tab="Science" role="tab" aria-selected="false">Science</button>
+<button class="tab-button" data-tab="Technology" role="tab" aria-selected="false">Technology</button>
+<button class="tab-button" data-tab="Continental News" role="tab" aria-selected="false">Continental News</button>
 </div>
 
 <main>
-
-<section class="tab-panel"
-id="today-panel"
-role="tabpanel"
-aria-labelledby="today-tab">
-
-<div class="section-heading">
-<h2>আজকের গুরুত্বপূর্ণ ২০টি সংবাদ</h2>
-<span>TODAY TOP 20</span>
-</div>
-
-<div id="today-content" class="message">
-সংবাদ লোড হচ্ছে…
-</div>
+<section class="tab-panel" id="top20-panel" role="tabpanel" aria-labelledby="top20-tab">
+<div class="section-heading"><h2>Top 20 Important Stories</h2><span>TOP 20 · EDITOR'S RANKING</span></div>
+<div id="top20-content" class="message">Loading top stories…</div>
 </section>
 
-<section class="tab-panel"
-id="recent-panel"
-role="tabpanel"
-aria-labelledby="recent-tab"
-hidden>
-
-<div class="section-heading">
-<h2>সর্বশেষ সংবাদ</h2>
-<span>RECENT · LATEST FIRST</span>
-</div>
-
-<div id="recent-content" class="message">
-সংবাদ লোড হচ্ছে…
-</div>
+<section class="tab-panel" id="today-panel" role="tabpanel" aria-labelledby="today-tab" hidden>
+<div class="section-heading"><h2>Today's News</h2><span>BANGLADESH · TODAY</span></div>
+<div id="today-content" class="message">সংবাদ লোড হচ্ছে…</div>
 </section>
 
-<section class="tab-panel"
-id="international-panel"
-role="tabpanel"
-aria-labelledby="international-tab"
-hidden>
-
-<div class="section-heading">
-<h2>International News</h2>
-<span>WORLD · LATEST FIRST</span>
-</div>
-
-<div id="international-content" class="message">
-Loading international news…
-</div>
+<section class="tab-panel" id="recent-panel" role="tabpanel" aria-labelledby="recent-tab" hidden>
+<div class="section-heading"><h2>সর্বশেষ সংবাদ</h2><span>RECENT · LATEST FIRST</span></div>
+<div id="recent-content" class="message">সংবাদ লোড হচ্ছে…</div>
 </section>
 
+<section class="tab-panel" id="international-panel" role="tabpanel" aria-labelledby="international-tab" hidden>
+<div class="section-heading"><h2>International News</h2><span>WORLD · LATEST FIRST</span></div>
+<div id="international-content" class="message">Loading international news…</div>
+</section>
+
+
+<section class="tab-panel" id="category-0-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Cricket</h2><span>CRICKET · LATEST FIRST</span></div>
+<div id="category-0-content" class="message">Loading cricket news…</div>
+</section>
+<section class="tab-panel" id="category-1-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Football</h2><span>FOOTBALL · LATEST FIRST</span></div>
+<div id="category-1-content" class="message">Loading football news…</div>
+</section>
+<section class="tab-panel" id="category-2-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Movies</h2><span>MOVIES · LATEST FIRST</span></div>
+<div id="category-2-content" class="message">Loading movies news…</div>
+</section>
+<section class="tab-panel" id="category-3-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Entertainment</h2><span>ENTERTAINMENT · LATEST FIRST</span></div>
+<div id="category-3-content" class="message">Loading entertainment news…</div>
+</section>
+<section class="tab-panel" id="category-4-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>World Politics</h2><span>WORLD POLITICS · LATEST FIRST</span></div>
+<div id="category-4-content" class="message">Loading world politics news…</div>
+</section>
+<section class="tab-panel" id="category-5-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>World Economy</h2><span>WORLD ECONOMY · LATEST FIRST</span></div>
+<div id="category-5-content" class="message">Loading world economy news…</div>
+</section>
+<section class="tab-panel" id="category-6-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Science</h2><span>SCIENCE · LATEST FIRST</span></div>
+<div id="category-6-content" class="message">Loading science news…</div>
+</section>
+<section class="tab-panel" id="category-7-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Technology</h2><span>TECHNOLOGY · LATEST FIRST</span></div>
+<div id="category-7-content" class="message">Loading technology news…</div>
+</section>
+<section class="tab-panel" id="category-8-panel" role="tabpanel" hidden>
+<div class="section-heading"><h2>Continental News</h2><span>CONTINENTAL NEWS · LATEST FIRST</span></div>
+<div id="category-8-content" class="message">Loading continental news news…</div>
+</section>
 </main>
 
 <div class="message" id="message" aria-live="polite"></div>
@@ -332,14 +346,10 @@ Loading international news…
 
 <script>
 const CATEGORY_ORDER=[
-'Political',
-'National',
-'International',
-'Business & Economy',
-'Science & Technology',
-'Sports',
-'Culture & Entertainment'
+'Cricket','Football','Movies','Entertainment','World Politics',
+'World Economy','Science','Technology','Continental News','National'
 ];
+const CATEGORY_TABS=['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology','Continental News'];
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
 '&':'&amp;',
@@ -420,7 +430,7 @@ Read More ↗
 `;
 }
 
-function renderGrouped(targetId,items,emptyMessage){
+function renderGrouped(targetId,items,emptyMessage,groupBy='category'){
 
 const target=document.getElementById(targetId);
 
@@ -436,9 +446,9 @@ const groups=new Map();
 
 for(const item of valid){
 
-const category=CATEGORY_ORDER.includes(item.category)
-?item.category
-:'National';
+const category=groupBy==='continent'
+?(item.continent||'Global')
+:(CATEGORY_ORDER.includes(item.category)?item.category:'National');
 
 if(!groups.has(category)){
 groups.set(category,[]);
@@ -447,9 +457,10 @@ groups.set(category,[]);
 groups.get(category).push(item);
 }
 
-const ordered=[...groups.entries()].sort(
-(a,b)=>CATEGORY_ORDER.indexOf(a[0])-CATEGORY_ORDER.indexOf(b[0])
-);
+const ordered=[...groups.entries()].sort((a,b)=>{
+if(groupBy==='continent') return a[0].localeCompare(b[0]);
+return CATEGORY_ORDER.indexOf(a[0])-CATEGORY_ORDER.indexOf(b[0]);
+});
 
 target.innerHTML=ordered.map(([category,stories])=>`
 
@@ -472,20 +483,17 @@ return valid.length;
 }
 
 function selectTab(name){
-
 document.querySelectorAll('.tab-button').forEach(button=>{
-
 const active=button.dataset.tab===name;
-
 button.classList.toggle('active',active);
 button.setAttribute('aria-selected',String(active));
-
 });
-
+const panelId=['top20','today','recent','international'].includes(name)
+?`${name}-panel`
+:`category-${CATEGORY_TABS.indexOf(name)}-panel`;
 document.querySelectorAll('.tab-panel').forEach(panel=>{
-panel.hidden=panel.id!==`${name}-panel`;
+panel.hidden=panel.id!==panelId;
 });
-
 }
 
 document.querySelectorAll('.tab-button').forEach(button=>{
@@ -510,29 +518,21 @@ throw new Error(`নিউজ সার্ভার সাড়া দেয়নি
 
 const data=await response.json();
 
-const todayCount=renderGrouped(
-'today-content',
-data.todayTop||data.top||[],
-'আজকের উপযুক্ত সংবাদ পাওয়া যায়নি।'
-);
+const topCount=renderGrouped('top20-content',data.top20||data.todayTop||[],'Top stories are not available yet.');
+const todayCount=renderGrouped('today-content',data.today||data.todayTop||[],'আজকের উপযুক্ত সংবাদ পাওয়া যায়নি।');
+const recentCount=renderGrouped('recent-content',data.recent||data.more||[],'সাম্প্রতিক সংবাদ পাওয়া যায়নি।');
+const internationalCount=renderGrouped('international-content',data.international||[],'International news is currently unavailable.');
 
-const recentCount=renderGrouped(
-'recent-content',
-data.recent||data.more||[],
-'সাম্প্রতিক সংবাদ পাওয়া যায়নি।'
-);
-
-const internationalCount=renderGrouped(
-'international-content',
-data.international||[],
-'International news is currently unavailable.'
-);
+CATEGORY_TABS.forEach((category,index)=>{
+const items=category==='Continental News'?(data.continental||[]):((data.categories||{})[category]||[]);
+renderGrouped(`category-${index}-content`,items,`${category} news is not available yet.`,category==='Continental News'?'continent':'category');
+});
 
 document.getElementById('today').textContent=
 data.date?`TODAY · ${data.date}`:"TODAY'S EDITION";
 
 document.getElementById('count').textContent=
-`Today ${todayCount} · Recent ${recentCount} · International ${internationalCount}`;
+`Top 20 ${topCount} · Today ${todayCount} · Recent ${recentCount} · International ${internationalCount}`;
 
 const updated=data.updatedAt?new Date(data.updatedAt):null;
 
