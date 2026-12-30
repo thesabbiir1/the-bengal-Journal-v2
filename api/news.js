@@ -289,11 +289,25 @@ async function fetchSource(source) {
 // Publisher RSS endpoints are frequently blocked by hosting-provider IPs.
 // Two low-volume Google News feeds provide a shared fallback; stories are
 // attributed only when Google identifies a publisher matching our registry.
-async function fetchAggregateGoogleSources() {
+async function fetchAggregateGoogleSources(archiveDate) {
   const feeds = [
     'https://news.google.com/rss/search?q=Bangladesh%20when%3A7d&hl=en&gl=BD&ceid=BD%3Aen',
     'https://news.google.com/rss/search?q=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20when%3A7d&hl=bn&gl=BD&ceid=BD%3Abn'
   ];
+
+  // Request a date-bounded archive for the third Last 72 Hours edition.
+  // Google News' after/before operators use an exclusive upper date, so
+  // add one day to before: to include the requested Bangladesh calendar day.
+  if (archiveDate) {
+    const [year, month, day] = archiveDate.split('-').map(Number);
+    const nextDay = new Date(Date.UTC(year, month - 1, day + 1));
+    const beforeDate = nextDay.toISOString().slice(0, 10);
+    const range = `after:${archiveDate} before:${beforeDate}`;
+    feeds.push(
+      `https://news.google.com/rss/search?q=${encodeURIComponent(`Bangladesh ${range}`)}&hl=en&gl=BD&ceid=BD:en`,
+      `https://news.google.com/rss/search?q=${encodeURIComponent(`বাংলাদেশ ${range}`)}&hl=bn&gl=BD&ceid=BD:bn`
+    );
+  }
   const grouped = new Map();
 
   const parsedFeeds = await Promise.allSettled(feeds.map(async feedUrl => {
@@ -592,10 +606,14 @@ export default async function handler(req, res) {
       results.push(...batch);
     }
 
-    // Use two shared Google News feeds to backfill publishers whose own
-    // RSS endpoints are blocked or unavailable. No publisher is credited
-    // unless the feed metadata identifies it.
-    const aggregateByPublisher = await fetchAggregateGoogleSources();
+    const now = new Date();
+    const nowMs = now.getTime();
+    const today = dhakaDate(now);
+    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
+
+    // Use shared Google News feeds to backfill publishers whose own RSS
+    // endpoints are blocked, and explicitly retrieve the older calendar day.
+    const aggregateByPublisher = await fetchAggregateGoogleSources(dayBeforeYesterdayDate);
     for (const result of results) {
       const fallbackArticles = aggregateByPublisher.get(result.name) || [];
       if (!fallbackArticles.length) continue;
@@ -619,10 +637,6 @@ export default async function handler(req, res) {
     );
 
     const articles = mergeDuplicates(allArticles);
-
-    const now = new Date();
-    const nowMs = now.getTime();
-    const today = dhakaDate(now);
 
     // Add category and importance.
     for (const article of articles) {
