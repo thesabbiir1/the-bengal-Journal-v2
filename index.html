@@ -20,401 +20,186 @@
 --accent:#843d32;
 --serif:'Playfair Display',Georgia,serif;
 --bangla:'Noto Serif Bengali',serif;
---sans:'Inter',Arial,sans-serif;
+--sans:'Inter',Arial,sans-serif
 }
 
 *{box-sizing:border-box}
-
 html{scroll-behavior:smooth}
-
-body{
-margin:0;
-background:#fff;
-color:var(--ink);
-font-family:var(--bangla);
-}
-
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--bangla)}
 a{color:inherit}
-
-.wrap{
-max-width:1240px;
-margin:auto;
-padding:0 34px;
-}
-
-/* TOP BAR */
+.wrap{max-width:1240px;margin:auto;padding:0 34px}
 
 .topbar{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:12px;
-padding:12px 0;
-border-bottom:1px solid var(--line);
-font:10px var(--sans);
-color:var(--muted);
-letter-spacing:.05em;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;padding:12px 0;border-bottom:1px solid var(--line);
+font:10px var(--sans);color:var(--muted);letter-spacing:.05em
 }
-
-/* MASTHEAD */
 
 .masthead{
-text-align:center;
-padding:34px 0 27px;
-border-bottom:1px solid var(--ink);
+text-align:center;padding:34px 0 27px;border-bottom:1px solid var(--ink)
 }
-
 .masthead-label{
-font:10px var(--sans);
-letter-spacing:.22em;
-color:var(--muted);
-text-transform:uppercase;
+font:10px var(--sans);letter-spacing:.22em;color:var(--muted);
+text-transform:uppercase
 }
-
 .masthead h1{
 font:800 clamp(42px,7vw,76px)/1.05 var(--serif);
-letter-spacing:-.055em;
-margin:12px 0 8px;
+letter-spacing:-.055em;margin:12px 0 8px
 }
-
 .masthead p{
-font:11px var(--sans);
-letter-spacing:.06em;
-color:var(--muted);
-margin:0;
+font:11px var(--sans);letter-spacing:.06em;color:var(--muted);margin:0
 }
-
-/* NAVIGATION */
 
 nav{
-display:flex;
-justify-content:center;
-align-items:center;
-gap:30px;
-flex-wrap:wrap;
-padding:15px 0;
-border-bottom:1px solid var(--line);
+display:flex;justify-content:center;align-items:center;
+gap:30px;flex-wrap:wrap;padding:15px 0;border-bottom:1px solid var(--line)
 }
-
 nav a{
-font-size:12px;
-text-decoration:none;
-color:#444;
-transition:color .2s;
+font-size:12px;text-decoration:none;color:#444;transition:color .2s
 }
-
 nav a:hover{color:var(--accent)}
 
-/* STATUS */
-
 .status{
-display:flex;
-justify-content:space-between;
-gap:12px;
-padding:13px 0;
-font:10px var(--sans);
-color:var(--muted);
+display:flex;justify-content:space-between;gap:12px;
+padding:13px 0;font:10px var(--sans);color:var(--muted)
 }
 
-/* INTRO */
-
-.intro{
-padding:38px 0 28px;
-}
-
+.intro{padding:38px 0 28px}
 .intro-label{
-font:10px var(--sans);
-letter-spacing:.2em;
-color:var(--accent);
-text-transform:uppercase;
+font:10px var(--sans);letter-spacing:.2em;
+color:var(--accent);text-transform:uppercase
 }
-
-.intro h2{
-font-size:25px;
-font-weight:600;
-margin:9px 0 8px;
-}
-
+.intro h2{font-size:25px;font-weight:600;margin:9px 0 8px}
 .intro p{
-font-size:12px;
-line-height:1.9;
-color:var(--muted);
-max-width:650px;
-margin:0;
+font-size:12px;line-height:1.9;color:var(--muted);
+max-width:650px;margin:0
 }
 
-/* SECTION HEADING */
+.tabs{
+display:flex;gap:9px;flex-wrap:wrap;
+border-bottom:1px solid var(--ink);
+padding:0 0 13px;margin:10px 0 24px
+}
+
+.tab-button{
+appearance:none;border:1px solid var(--line);
+background:#fff;color:#555;padding:10px 15px;
+font:11px var(--sans);cursor:pointer;transition:.2s
+}
+
+.tab-button:hover,.tab-button.active{
+background:var(--ink);border-color:var(--ink);color:#fff
+}
+
+.tab-panel[hidden]{display:none}
 
 .section-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:13px 0;
-border-top:1px solid var(--ink);
-border-bottom:1px solid var(--line);
-margin-bottom:22px;
+display:flex;justify-content:space-between;align-items:center;
+padding:13px 0;border-top:1px solid var(--ink);
+border-bottom:1px solid var(--line);margin-bottom:22px
 }
 
-.section-heading h2{
-font-size:16px;
-font-weight:600;
-margin:0;
-}
-
+.section-heading h2{font-size:16px;font-weight:600;margin:0}
 .section-heading span{
-font:10px var(--sans);
-letter-spacing:.12em;
-color:var(--muted);
+font:10px var(--sans);letter-spacing:.12em;color:var(--muted)
 }
 
-/* LEAD LAYOUT */
+.category-group{margin:0 0 32px}
 
-.lead-layout{
-display:grid;
-grid-template-columns:1.55fr 1fr;
-gap:34px;
-padding-bottom:34px;
-border-bottom:1px solid var(--line);
+.category-heading{
+display:flex;justify-content:space-between;align-items:center;
+padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:4px
 }
 
-.lead-story{
-padding:8px 0 12px;
+.category-heading h3{
+font:600 13px var(--sans);letter-spacing:.04em;
+margin:0;color:var(--accent)
 }
 
-.category{
-font:10px var(--sans);
-color:var(--accent);
-letter-spacing:.08em;
-margin-bottom:12px;
-}
-
-.lead-story h2{
-font-size:clamp(25px,3.5vw,38px);
-line-height:1.55;
-font-weight:600;
-margin:0 0 16px;
-}
-
-.lead-story p{
-font-size:14px;
-line-height:2;
-color:#626262;
-margin:0 0 18px;
-}
-
-.side-stories{
-border-left:1px solid var(--line);
-padding-left:28px;
-}
-
-.side-story{
-padding:8px 0 19px;
-margin-bottom:18px;
-border-bottom:1px solid var(--line);
-}
-
-.side-story:last-child{
-border-bottom:0;
-margin-bottom:0;
-}
-
-.side-story h3{
-font-size:17px;
-line-height:1.65;
-font-weight:600;
-margin:0 0 8px;
-}
-
-.side-story p{
-font-size:11px;
-line-height:1.9;
-color:var(--muted);
-margin:0 0 10px;
-}
-
-/* LATEST NEWS GRID */
+.category-heading span{font:9px var(--sans);color:#999}
 
 .news-grid{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:0 30px;
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+gap:0 30px
 }
 
 .news-card{
-padding:20px 0;
-border-bottom:1px solid var(--line);
-min-width:0;
+padding:20px 0;border-bottom:1px solid var(--line);min-width:0
 }
 
 .news-card h3{
-font-size:16px;
-line-height:1.7;
-font-weight:600;
-margin:0 0 10px;
+font-size:16px;line-height:1.7;font-weight:600;margin:0 0 10px
 }
 
 .news-card p{
-font-size:11px;
-line-height:1.9;
-color:#696969;
-margin:0 0 12px;
+font-size:11px;line-height:1.9;color:#696969;margin:0 0 12px
 }
 
-/* META */
+.category{
+font:10px var(--sans);color:var(--accent);
+letter-spacing:.08em;margin-bottom:12px
+}
 
 .news-meta{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:8px;
-font:9px var(--sans);
-color:#999;
+display:flex;justify-content:space-between;align-items:center;
+gap:8px;font:9px var(--sans);color:#999
 }
 
 .news-meta a{
-text-decoration:none;
-color:#555;
-border-bottom:1px solid #bbb;
-white-space:nowrap;
+text-decoration:none;color:#555;
+border-bottom:1px solid #bbb;white-space:nowrap
 }
 
-.news-meta a:hover{
-color:var(--accent);
-border-color:var(--accent);
-}
+.news-meta a:hover{color:var(--accent);border-color:var(--accent)}
 
-.story-source{
-font:9px var(--sans);
-color:#888;
-margin-top:12px;
-}
+.story-source{font:9px var(--sans);color:#888;margin-top:12px}
 
-.read-link{
-display:inline-block;
-font:10px var(--sans);
-text-decoration:none;
-color:#555;
-border-bottom:1px solid #aaa;
-padding-bottom:3px;
-}
-
-.read-link:hover{
-color:var(--accent);
-border-color:var(--accent);
-}
-
-.message{
-font-size:12px;
-line-height:1.9;
-color:var(--muted);
-padding:18px 0;
-}
-
-/* FOOTER */
+.message{font-size:12px;line-height:1.9;color:var(--muted);padding:18px 0}
 
 footer{
-margin-top:40px;
-padding:25px 0 35px;
-border-top:1px solid var(--ink);
-text-align:center;
+margin-top:40px;padding:25px 0 35px;
+border-top:1px solid var(--ink);text-align:center
 }
 
 .footer-title{
-font:700 22px var(--serif);
-letter-spacing:-.03em;
+font:700 22px var(--serif);letter-spacing:-.03em
 }
 
 .footer-note{
-font:9px var(--sans);
-color:#999;
-letter-spacing:.12em;
-margin-top:9px;
+font:9px var(--sans);color:#999;letter-spacing:.12em;margin-top:9px
 }
-
-/* TABLET */
 
 @media(max-width:800px){
-
 .wrap{padding:0 22px}
-
-.lead-layout{
-grid-template-columns:1fr;
-gap:22px;
+.news-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
 }
-
-.side-stories{
-border-left:0;
-border-top:1px solid var(--line);
-padding:20px 0 0;
-}
-
-.news-grid{
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:0 22px;
-}
-
-}
-
-/* MOBILE */
 
 @media(max-width:550px){
-
 .wrap{padding:0 17px}
-
 .topbar{font-size:9px}
-
-.masthead{
-padding:28px 0 22px;
-}
-
+.masthead{padding:28px 0 22px}
 .masthead h1{font-size:43px}
-
-nav{
-gap:12px 20px;
-justify-content:flex-start;
-}
-
+nav{gap:12px 20px;justify-content:flex-start}
 nav a{font-size:11px}
-
-.status{
-font-size:9px;
-flex-wrap:wrap;
-}
-
-.intro{
-padding:29px 0 23px;
-}
-
+.status{font-size:9px;flex-wrap:wrap}
+.intro{padding:29px 0 23px}
 .intro h2{font-size:21px}
-
-.lead-story h2{font-size:25px}
-
-.lead-story p{font-size:12px}
-
 .news-grid{grid-template-columns:1fr}
-
 .news-card h3{font-size:17px}
-
 .news-card p{font-size:12px}
-
 .section-heading h2{font-size:15px}
-
+.tab-button{padding:9px 11px;font-size:10px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="wrap">
-
-<!-- TOP BAR -->
 
 <div class="topbar">
 <span id="today">TODAY'S EDITION</span>
 <span>BANGLADESH · WORLD</span>
 </div>
-
-<!-- MASTHEAD -->
 
 <header class="masthead">
 <div class="masthead-label">An Independent News Digest</div>
@@ -422,86 +207,128 @@ padding:29px 0 23px;
 <p>Your Daily Window to Bangladesh and the World</p>
 </header>
 
-<!-- NAVIGATION -->
-
-<nav>
-<a href="#top">প্রচ্ছদ</a>
-<a href="#top">বাংলাদেশ</a>
-<a href="#top">বিশ্ব</a>
-<a href="#top">অর্থনীতি</a>
-<a href="#top">খেলাধুলা</a>
-<a href="#top">প্রযুক্তি</a>
-<a href="#top">বিনোদন</a>
+<nav aria-label="News categories">
+<a href="#briefing">প্রচ্ছদ</a>
+<a href="#today-tab" data-tab-link="today">আজকের শীর্ষ সংবাদ</a>
+<a href="#recent-tab" data-tab-link="recent">সাম্প্রতিক</a>
+<a href="#international-tab" data-tab-link="international">International</a>
 </nav>
 
-<!-- STATUS -->
-
 <div class="status">
-<span id="count">সংবাদ সংগ্রহ করা হচ্ছে…</span>
+<span id="count">সংবাদ লোড হচ্ছে…</span>
 <span id="refresh">সর্বশেষ আপডেট: —</span>
 </div>
 
-<!-- INTRO -->
-
-<section class="intro">
+<section class="intro" id="briefing">
 <div class="intro-label">THE DAILY BRIEFING</div>
 <h2>আজকের গুরুত্বপূর্ণ খবর, এক জায়গায়।</h2>
 <p>
-বিভিন্ন সংবাদমাধ্যম থেকে নির্বাচিত সাম্প্রতিক খবর,
+বিভিন্ন সংবাদমাধ্যম থেকে সংগৃহীত গুরুত্বপূর্ণ সাম্প্রতিক খবর,
 সংক্ষিপ্ত বিবরণ এবং মূল প্রতিবেদনের লিংক।
 প্রতিদিনের গুরুত্বপূর্ণ ঘটনাগুলো জানার একটি সহজ মাধ্যম।
 </p>
 </section>
 
-<!-- TOP STORIES -->
+<div class="tabs" role="tablist" aria-label="সংবাদ বিভাগ">
 
-<section id="top">
+<button class="tab-button active"
+id="today-tab" role="tab"
+aria-selected="true"
+aria-controls="today-panel"
+data-tab="today">
+Today Top 20
+</button>
+
+<button class="tab-button"
+id="recent-tab" role="tab"
+aria-selected="false"
+aria-controls="recent-panel"
+data-tab="recent">
+Recent
+</button>
+
+<button class="tab-button"
+id="international-tab" role="tab"
+aria-selected="false"
+aria-controls="international-panel"
+data-tab="international">
+International
+</button>
+
+</div>
+
+<main>
+
+<section class="tab-panel"
+id="today-panel"
+role="tabpanel"
+aria-labelledby="today-tab">
 
 <div class="section-heading">
-<h2>আজকের শীর্ষ সংবাদ</h2>
-<span>TOP STORIES</span>
+<h2>আজকের গুরুত্বপূর্ণ ২০টি সংবাদ</h2>
+<span>TODAY TOP 20</span>
 </div>
 
-<div class="lead-layout">
-
-<div id="lead">
-<div class="message">সংবাদ লোড হচ্ছে…</div>
-</div>
-
-<div class="side-stories" id="side"></div>
-
+<div id="today-content" class="message">
+সংবাদ লোড হচ্ছে…
 </div>
 </section>
 
-<!-- LATEST STORIES -->
-
-<section id="latest" style="padding-top:30px">
+<section class="tab-panel"
+id="recent-panel"
+role="tabpanel"
+aria-labelledby="recent-tab"
+hidden>
 
 <div class="section-heading">
-<h2>সাম্প্রতিক সংবাদ</h2>
-<span>THE LATEST</span>
+<h2>সর্বশেষ সংবাদ</h2>
+<span>RECENT · LATEST FIRST</span>
 </div>
 
-<div class="news-grid" id="newsgrid"></div>
-
+<div id="recent-content" class="message">
+সংবাদ লোড হচ্ছে…
+</div>
 </section>
 
-<div class="message" id="message"></div>
+<section class="tab-panel"
+id="international-panel"
+role="tabpanel"
+aria-labelledby="international-tab"
+hidden>
 
-<!-- FOOTER -->
+<div class="section-heading">
+<h2>International News</h2>
+<span>WORLD · LATEST FIRST</span>
+</div>
+
+<div id="international-content" class="message">
+Loading international news…
+</div>
+</section>
+
+</main>
+
+<div class="message" id="message" aria-live="polite"></div>
 
 <footer>
 <div class="footer-title">The Bengal Journal</div>
-<div class="footer-note">
-INDEPENDENT DAILY NEWS DIGEST
-</div>
+<div class="footer-note">INDEPENDENT DAILY NEWS DIGEST</div>
 </footer>
 
 </div>
 
 <script>
+const CATEGORY_ORDER=[
+'Political',
+'National',
+'International',
+'Business & Economy',
+'Science & Technology',
+'Sports',
+'Culture & Entertainment'
+];
 
-const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
 '&':'&amp;',
 '<':'&lt;',
 '>':'&gt;',
@@ -509,79 +336,36 @@ const esc = s => String(s || '').replace(/[&<>"']/g, c => ({
 "'":'&#39;'
 }[c]));
 
-/* TEXT NORMALIZATION */
+function safeUrl(value){
+try{
+const url=new URL(String(value||''));
+return ['https:','http:'].includes(url.protocol)?url.href:'';
+}catch{
+return '';
+}
+}
 
 function normalizeText(value){
-return String(value || '')
-.toLowerCase()
-.replace(/[^\p{L}\p{N}]/gu,'');
+return String(value||'').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 }
-
-/* URL VALIDATION */
-
-function safeUrl(value){
-
-try{
-
-const url = new URL(String(value || ''));
-
-if(url.protocol !== 'https:' && url.protocol !== 'http:'){
-return '';
-}
-
-return url.href;
-
-}catch(e){
-
-return '';
-
-}
-
-}
-
-/* ARTICLE VALIDATION */
 
 function validArticle(a){
-
-if(!a || !a.title || !a.summary){
-return false;
+return !!(
+a &&
+a.title &&
+a.summary &&
+safeUrl(a.url) &&
+normalizeText(a.title).length>=3 &&
+String(a.summary).trim().length>=20
+);
 }
-
-if(!safeUrl(a.url)){
-return false;
-}
-
-const title = normalizeText(a.title);
-const summary = normalizeText(a.summary);
-
-if(title.length < 3 || summary.length < 40){
-return false;
-}
-
-if(summary === title){
-return false;
-}
-
-if(summary.startsWith(title) && summary.length-title.length < 35){
-return false;
-}
-
-if(title.startsWith(summary)){
-return false;
-}
-
-return true;
-}
-
-/* DATE FORMATTING */
 
 function getTime(a){
+if(!a.published)return '';
 
-if(!a.published) return '';
+const date=new Date(a.published);
 
-const date = new Date(a.published);
-
-if(Number.isNaN(date.getTime())) return '';
+if(Number.isNaN(date.getTime()))return '';
 
 return date.toLocaleString('bn-BD',{
 hour:'2-digit',
@@ -590,271 +374,193 @@ day:'numeric',
 month:'short',
 timeZone:'Asia/Dhaka'
 });
-
 }
-
-/* SOURCE NAME */
 
 function getSource(a){
-
 return Array.isArray(a.sources)
-? a.sources.join(' / ')
-: a.source || 'সংবাদসূত্র';
-
+?a.sources.join(' / ')
+:(a.source||'সংবাদসূত্র');
 }
-
-/* LEAD STORY */
-
-function leadCard(a){
-
-return `
-<article class="lead-story">
-
-<div class="category">
-${esc(a.category || 'সংবাদ')}
-</div>
-
-<h2>${esc(a.title)}</h2>
-
-<p>${esc(a.summary)}</p>
-
-<a class="read-link"
-href="${esc(safeUrl(a.url))}"
-target="_blank"
-rel="noopener noreferrer">
-মূল প্রতিবেদন পড়ুন ↗
-</a>
-
-<div class="story-source">
-${esc(getSource(a))}
-</div>
-
-<div class="story-source">
-${getTime(a)}
-</div>
-
-</article>
-`;
-
-}
-
-/* SIDE STORIES */
-
-function sideCard(a){
-
-return `
-<article class="side-story">
-
-<div class="category">
-${esc(a.category || 'সংবাদ')}
-</div>
-
-<h3>${esc(a.title)}</h3>
-
-<p>${esc(a.summary)}</p>
-
-<div class="news-meta">
-<span>${getTime(a)}</span>
-<a href="${esc(safeUrl(a.url))}"
-target="_blank"
-rel="noopener noreferrer">
-পড়ুন ↗
-</a>
-</div>
-
-<div class="story-source">
-${esc(getSource(a))}
-</div>
-
-</article>
-`;
-
-}
-
-/* NEWS GRID */
 
 function newsCard(a){
+const url=safeUrl(a.url);
 
 return `
 <article class="news-card">
-
-<div class="category">
-${esc(a.category || 'সংবাদ')}
-</div>
+<div class="category">${esc(a.category||'National')}</div>
 
 <h3>${esc(a.title)}</h3>
 
 <p>${esc(a.summary)}</p>
 
 <div class="news-meta">
-<span>${getTime(a)}</span>
-<a href="${esc(safeUrl(a.url))}"
+<span>${esc(getTime(a))}</span>
+<a href="${esc(url)}"
 target="_blank"
 rel="noopener noreferrer">
-পড়ুন ↗
+Read More ↗
 </a>
 </div>
 
-<div class="story-source">
-${esc(getSource(a))}
-</div>
-
+<div class="story-source">${esc(getSource(a))}</div>
 </article>
 `;
+}
+
+function renderGrouped(targetId,items,emptyMessage){
+
+const target=document.getElementById(targetId);
+
+const valid=(Array.isArray(items)?items:[])
+.filter(validArticle);
+
+if(!valid.length){
+target.innerHTML=`<div class="message">${esc(emptyMessage)}</div>`;
+return 0;
+}
+
+const groups=new Map();
+
+for(const item of valid){
+
+const category=CATEGORY_ORDER.includes(item.category)
+?item.category
+:'National';
+
+if(!groups.has(category)){
+groups.set(category,[]);
+}
+
+groups.get(category).push(item);
+}
+
+const ordered=[...groups.entries()].sort(
+(a,b)=>CATEGORY_ORDER.indexOf(a[0])-CATEGORY_ORDER.indexOf(b[0])
+);
+
+target.innerHTML=ordered.map(([category,stories])=>`
+
+<section class="category-group">
+
+<div class="category-heading">
+<h3>${esc(category)}</h3>
+<span>${stories.length} STORIES</span>
+</div>
+
+<div class="news-grid">
+${stories.map(newsCard).join('')}
+</div>
+
+</section>
+
+`).join('');
+
+return valid.length;
+}
+
+function selectTab(name){
+
+document.querySelectorAll('.tab-button').forEach(button=>{
+
+const active=button.dataset.tab===name;
+
+button.classList.toggle('active',active);
+button.setAttribute('aria-selected',String(active));
+
+});
+
+document.querySelectorAll('.tab-panel').forEach(panel=>{
+panel.hidden=panel.id!==`${name}-panel`;
+});
 
 }
 
-/* LOAD NEWS */
+document.querySelectorAll('.tab-button').forEach(button=>{
+button.addEventListener('click',()=>selectTab(button.dataset.tab));
+});
+
+document.querySelectorAll('[data-tab-link]').forEach(link=>{
+link.addEventListener('click',()=>selectTab(link.dataset.tabLink));
+});
 
 async function load(){
 
-const message = document.getElementById('message');
+const message=document.getElementById('message');
 
 try{
 
-const response = await fetch('/api/news',{
-cache:'no-store'
-});
+const response=await fetch('/api/news',{cache:'no-store'});
 
 if(!response.ok){
-
-throw Error('নিউজ সার্ভার সাড়া দেয়নি ('+response.status+')');
-
+throw new Error(`নিউজ সার্ভার সাড়া দেয়নি (${response.status})`);
 }
 
-const data = await response.json();
+const data=await response.json();
 
-const combined = [
-...(Array.isArray(data.top)?data.top:[]),
-...(Array.isArray(data.more)?data.more:[])
-];
+const todayCount=renderGrouped(
+'today-content',
+data.todayTop||data.top||[],
+'আজকের উপযুক্ত সংবাদ পাওয়া যায়নি।'
+);
 
-/* REMOVE DUPLICATES */
+const recentCount=renderGrouped(
+'recent-content',
+data.recent||data.more||[],
+'সাম্প্রতিক সংবাদ পাওয়া যায়নি।'
+);
 
-const seenTitles = new Set();
-const seenUrls = new Set();
+const internationalCount=renderGrouped(
+'international-content',
+data.international||[],
+'International news is currently unavailable.'
+);
 
-const selected = combined.filter(a=>{
+document.getElementById('today').textContent=
+data.date?`TODAY · ${data.date}`:"TODAY'S EDITION";
 
-if(!validArticle(a)) return false;
+document.getElementById('count').textContent=
+`Today ${todayCount} · Recent ${recentCount} · International ${internationalCount}`;
 
-const titleKey = normalizeText(a.title);
+const updated=data.updatedAt?new Date(data.updatedAt):null;
 
-const urlKey = safeUrl(a.url)
-.replace(/\/+$/,'');
-
-if(seenTitles.has(titleKey) || seenUrls.has(urlKey)){
-return false;
-}
-
-seenTitles.add(titleKey);
-seenUrls.add(urlKey);
-
-return true;
-
-}).slice(0,35);
-
-/* DATE */
-
-document.getElementById('today').textContent =
-data.date
-? 'TODAY · '+data.date
-: "TODAY'S EDITION";
-
-/* COUNT */
-
-document.getElementById('count').textContent =
-`আজকের ${selected.length}টি সংবাদ`;
-
-/* LAST UPDATED */
-
-const updated = data.updatedAt
-? new Date(data.updatedAt)
-: null;
-
-document.getElementById('refresh').textContent =
+document.getElementById('refresh').textContent=
 'সর্বশেষ আপডেট: '+
-(updated && !Number.isNaN(updated.getTime())
-? updated.toLocaleTimeString('bn-BD',{
+(updated&&!Number.isNaN(updated.getTime())
+?updated.toLocaleTimeString('bn-BD',{
 hour:'2-digit',
 minute:'2-digit',
 timeZone:'Asia/Dhaka'
 })
-: 'সময় পাওয়া যায়নি');
+:'সময় পাওয়া যায়নি');
 
-/* DISPLAY NEWS */
+const failed=(data.sourceDiagnostics||[])
+.filter(source=>source.status!=='working');
 
-const lead = document.getElementById('lead');
-const side = document.getElementById('side');
-const grid = document.getElementById('newsgrid');
-
-if(selected.length){
-
-/* FIRST ARTICLE */
-
-lead.innerHTML = leadCard(selected[0]);
-
-/* SECOND AND THIRD ARTICLES */
-
-side.innerHTML = selected
-.slice(1,3)
-.map(sideCard)
-.join('');
-
-/* REMAINING 32 ARTICLES */
-
-grid.innerHTML = selected
-.slice(3,35)
-.map(newsCard)
-.join('');
-
-}else{
-
-lead.innerHTML =
-'<div class="message">উপযুক্ত Summary-সহ আজকের কোনো সংবাদ পাওয়া যায়নি।</div>';
-
-side.innerHTML = '';
-grid.innerHTML = '';
-
-}
-
-/* INFORMATION */
-
-message.textContent = selected.length < 35
-? `বর্তমানে ${selected.length}টি উপযুক্ত সংবাদ পাওয়া গেছে। অসম্পূর্ণ বা পুনরাবৃত্ত সংবাদ বাদ দেওয়া হয়েছে।`
-: '';
+message.textContent=
+`সংবাদমাধ্যম: ${data.sourcesWorking??'—'}/${data.sourcesConfigured??'—'} কার্যকর।`+
+(failed.length?` ${failed.length}টি উৎসে সমস্যা রয়েছে।`:'');
 
 }catch(error){
 
-document.getElementById('lead').innerHTML =
+document.getElementById('today-content').innerHTML=
 '<div class="message">সংবাদ লোড করা সম্ভব হয়নি। পরে আবার চেষ্টা করুন।</div>';
 
-document.getElementById('side').innerHTML = '';
-document.getElementById('newsgrid').innerHTML = '';
+document.getElementById('recent-content').innerHTML='';
+document.getElementById('international-content').innerHTML='';
 
-document.getElementById('count').textContent =
-'সংবাদ পাওয়া যাচ্ছে না';
+document.getElementById('count').textContent='সংবাদ পাওয়া যাচ্ছে না';
+document.getElementById('refresh').textContent='সর্বশেষ আপডেট: —';
 
-document.getElementById('refresh').textContent =
-'সর্বশেষ আপডেট: —';
-
-message.textContent =
-'সংযোগ সমস্যা: '+error.message;
+message.textContent='সংযোগ সমস্যা: '+error.message;
 
 }
 
 }
-
-/* INITIAL LOAD */
 
 load();
 
-/* AUTO REFRESH EVERY 10 MINUTES */
-
 setInterval(load,10*60*1000);
-
 </script>
 
 </body>
 </html>
-
