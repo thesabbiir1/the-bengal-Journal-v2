@@ -4,7 +4,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="The Bengal Journal">
+
+<link rel="manifest" href="/manifest.json">
+
 <title>The Bengal Journal</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -560,6 +566,21 @@ message.textContent='সংযোগ সমস্যা: '+error.message;
 load();
 
 setInterval(load,10*60*1000);
+</script>
+
+<!-- PWA Service Worker Registration -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .then(registration => {
+        console.log('PWA registered:', registration.scope);
+      })
+      .catch(error => {
+        console.error('PWA registration failed:', error);
+      });
+  });
+}
 </script>
 
 </body>
