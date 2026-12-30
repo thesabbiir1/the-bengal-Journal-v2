@@ -491,7 +491,7 @@ link.classList.toggle('active',active);
 if(active) link.setAttribute('aria-current','page');
 else link.removeAttribute('aria-current');
 });
-document.querySelectorAll('.tab-button').forEach(button=>{
+document.querySelectorAll('.tab-button[data-tab]').forEach(button=>{
 const active=button.dataset.tab===name;
 button.classList.toggle('active',active);
 button.setAttribute('aria-selected',String(active));
@@ -504,7 +504,7 @@ panel.hidden=panel.id!==panelId;
 });
 }
 
-document.querySelectorAll('.tab-button').forEach(button=>{
+document.querySelectorAll('.tab-button[data-tab]').forEach(button=>{
 button.addEventListener('click',()=>selectTab(button.dataset.tab));
 });
 
