@@ -16,7 +16,7 @@ const TZ = 'Asia/Dhaka';
 
 const SOURCE_LIST = [
   // Bangladesh — Bangla-first publishers
-  { name:'Prothom Alo', domain:'prothomalo.com', type:'bangladesh', feeds:['https://www.prothomalo.com/stories.rss','https://prod-qt-images.s3.amazonaws.com/production/prothomalo-bangla/feed.xml'] },
+  { name:'Prothom Alo', domain:'prothomalo.com', type:'bangladesh', feeds:['https://www.prothomalo.com/feed/','https://www.prothomalo.com/stories.rss','https://prod-qt-images.s3.amazonaws.com/production/prothomalo-bangla/feed.xml'] },
   { name:'Bangladesh Pratidin', domain:'bd-pratidin.com', type:'bangladesh', feeds:['https://www.bd-pratidin.com/rss.xml'] },
   { name:'Jugantor', domain:'jugantor.com', type:'bangladesh', feeds:['https://www.jugantor.com/feed/rss.xml','https://www.jugantor.com/rss.xml'] },
   { name:'Kaler Kantho', domain:'kalerkantho.com', type:'bangladesh', feeds:['https://www.kalerkantho.com/rss.xml'] },
@@ -31,18 +31,18 @@ const SOURCE_LIST = [
   { name:'Daily Naya Diganta', domain:'dailynayadiganta.com', type:'bangladesh', feeds:['https://www.dailynayadiganta.com/rss.xml'] },
   { name:'Kalbela', domain:'kalbela.com', type:'bangladesh', feeds:['https://www.kalbela.com/feed'] },
   { name:'Bangla Tribune', domain:'banglatribune.com', type:'bangladesh', feeds:['https://www.banglatribune.com/feed/'] },
-  { name:'Dhaka Post', domain:'dhakapost.com', type:'bangladesh', feeds:['https://www.dhakapost.com/rss.xml'] },
+  { name:'Dhaka Post', domain:'dhakapost.com', type:'bangladesh', feeds:['https://www.dhakapost.com/feed','https://www.dhakapost.com/rss.xml'] },
   { name:'Jago News 24', domain:'jagonews24.com', type:'bangladesh', feeds:['https://www.jagonews24.com/rss/rss.xml'] },
   { name:'RisingBD', domain:'risingbd.com', type:'bangladesh', feeds:['https://www.risingbd.com/rss/rss.xml'] },
   { name:'Sarabangla', domain:'sarabangla.net', type:'bangladesh', feeds:['https://sarabangla.net/feed/'] },
-  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/news/rss.xml'] },
-  { name:'Dhaka Tribune', domain:'dhakatribune.com', type:'bangladesh', feeds:['https://www.dhakatribune.com/feed'] },
-  { name:'bdnews24.com', domain:'bdnews24.com', type:'bangladesh', feeds:['https://prod-qt-images.s3.amazonaws.com/production/bdnews24-english/feed.xml'] },
-  { name:'The Business Standard', domain:'tbsnews.net', type:'bangladesh', feeds:['https://www.tbsnews.net/top-news/rss.xml','https://www.tbsnews.net/rss.xml'] },
-  { name:'New Age', domain:'newagebd.net', type:'bangladesh', feeds:['https://www.newagebd.net/rss.xml'] },
+  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/feeds/latest','https://www.thedailystar.net/news/rss.xml'] },
+  { name:'Dhaka Tribune', domain:'dhakatribune.com', type:'bangladesh', feeds:['https://www.dhakatribune.com/feed','https://www.dhakatribune.com/rss.xml'] },
+  { name:'bdnews24.com', domain:'bdnews24.com', type:'bangladesh', feeds:['https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true','https://prod-qt-images.s3.amazonaws.com/production/bdnews24-english/feed.xml'] },
+  { name:'The Business Standard', domain:'tbsnews.net', type:'bangladesh', feeds:['https://www.tbsnews.net/feed','https://www.tbsnews.net/top-news/rss.xml','https://www.tbsnews.net/rss.xml'] },
+  { name:'New Age', domain:'newagebd.net', type:'bangladesh', feeds:['https://www.newagebd.net/feed','https://www.newagebd.net/rss.xml'] },
   { name:'The Financial Express', domain:'thefinancialexpress.com.bd', type:'bangladesh', feeds:['https://thefinancialexpress.com.bd/feed'] },
-  { name:'BSS News', domain:'bssnews.net', type:'bangladesh', feeds:['https://www.bssnews.net/rss.xml'] },
-  { name:'UNB', domain:'unb.com.bd', type:'bangladesh', feeds:['https://unb.com.bd/rss.xml'] },
+  { name:'BSS News', domain:'bssnews.net', type:'bangladesh', feeds:['https://www.bssnews.net/rss.xml','https://www.bssnews.net/feed'] },
+  { name:'UNB', domain:'unb.com.bd', type:'bangladesh', feeds:['https://unb.com.bd/feed','https://unb.com.bd/rss.xml'] },
   { name:'Daily Observer', domain:'observerbd.com', type:'bangladesh', feeds:['http://observerbd.com/rss.php','https://www.observerbd.com/rss.xml'] },
   { name:'Dhaka Mail', domain:'dhakamail.com', type:'bangladesh', feeds:['https://dhakamail.com/feed'] },
   { name:'Somoy News', domain:'somoynews.tv', type:'bangladesh', feeds:['https://www.somoynews.tv/rss.xml'] },
@@ -52,7 +52,7 @@ const SOURCE_LIST = [
   { name:'Barta24', domain:'barta24.com', type:'bangladesh', feeds:['https://barta24.com/feed/'] },
   { name:'BBC News Bangla', domain:'bbc.com/bengali', type:'international', feeds:['https://feeds.bbci.co.uk/bengali/rss.xml'] },
   { name:'Jamuna TV', domain:'youtube.com', type:'bangladesh', feeds:['https://www.youtube.com/feeds/videos.xml?channel_id=UCN6sm8iHiPd0cnoUardDAnw'] },
-  { name:'BBC Sport Cricket', domain:'bbc.com/sport/cricket', type:'international', feeds:['https://feeds.bbci.co.uk/sport/cricket/rss.xml'] },
+  { name:'BBC Sport Cricket', domain:'bbc.com/sport/cricket', type:'international', feeds:['https://feeds.bbci.co.uk/sport/cricket/rss.xml','https://feeds.bbci.co.uk/sport/rss.xml'] },
 
   // International — global, business, science and sport
   { name:'BBC News', domain:'bbc.com', type:'international', feeds:['https://feeds.bbci.co.uk/news/world/rss.xml'] },
@@ -72,9 +72,9 @@ const SOURCE_LIST = [
   { name:'Financial Times', domain:'ft.com', type:'international', feeds:['https://www.ft.com/world?format=rss'] },
   { name:'The Verge', domain:'theverge.com', type:'international', feeds:['https://www.theverge.com/rss/index.xml'] },
   { name:'ScienceDaily', domain:'sciencedaily.com', type:'international', feeds:['https://www.sciencedaily.com/rss/all.xml'] },
-  { name:'ESPN', domain:'espn.com', type:'international', feeds:['https://www.espn.com/espn/rss/news'] },
-  { name:'Sky Sports', domain:'skysports.com', type:'international', feeds:['https://www.skysports.com/rss/12040'] },
-  { name:'ICC Cricket', domain:'icc-cricket.com', type:'international', feeds:['https://www.icc-cricket.com/rss'] }
+  { name:'ESPN', domain:'espn.com', type:'international', feeds:['https://www.espn.com/espn/rss/news','https://www.espn.com/espn/rss/soccer/news'] },
+  { name:'Sky Sports', domain:'skysports.com', type:'international', feeds:['https://www.skysports.com/rss/12040','https://www.skysports.com/rss/11095','https://www.skysports.com/rss/12123'] },
+  { name:'ICC Cricket', domain:'icc-cricket.com', type:'international', feeds:['https://www.icc-cricket.com/rss','https://www.cricinfo.com/rss/content/story/feeds/0.xml'] }
 ];
 const SOURCES = SOURCE_LIST;
 
@@ -158,7 +158,7 @@ async function readFeed(feedUrl, source) {
       item.content
     ]
       .map(cleanText)
-      .filter(text => text.length >= 25 && normalizeTitle(text) !== normalizeTitle(title))
+      .filter(text => text.length >= 20 && normalizeTitle(text) !== normalizeTitle(title))
       .sort((a,b) => b.length - a.length);
     const summary = summaryCandidates[0] || '';
 
@@ -178,7 +178,7 @@ async function readFeed(feedUrl, source) {
       title.length < 5 ||
       !url ||
       !summary ||
-      summary.length < 40 || normalizeTitle(summary) === normalizeTitle(title)
+      summary.length < 20 || normalizeTitle(summary) === normalizeTitle(title)
     ) {
       return null;
     }
@@ -376,6 +376,12 @@ function isBanglaArticle(article) {
   return /[\u0980-\u09FF]/.test(`${article.title || ''} ${article.summary || ''}`);
 }
 
+function sortBanglaFirst(items, latestComparator) {
+  return [...items].sort((a, b) =>
+    Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || latestComparator(a, b)
+  );
+}
+
 
 // ==========================================
 // 7. IMPORTANCE RANKING
@@ -502,28 +508,24 @@ export default async function handler(req, res) {
 
     const top20 = articles
       .filter(article => !article.published || (nowMs - new Date(article.published).getTime()) <= 48 * 3600000)
-      .sort((a,b) => b.importance - a.importance || sortLatest(a,b))
+      .sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || b.importance - a.importance || sortLatest(a,b))
       .slice(0,20);
     const todayNews = nationalArticles
       .filter(article => dateInDhaka(article.published) === today)
-      .sort(sortLatest).slice(0,50);
-    const todayTop = nationalArticles
-      .filter(article => dateInDhaka(article.published) === today)
-      .sort((a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
-    const recent = nationalArticles.slice(0,50);
-    const international = internationalArticles.slice(0,50);
+      .pipe
+    const todayTop = sortBanglaFirst(nationalArticles.filter(article => dateInDhaka(article.published) === today), (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
+    const recent = sortBanglaFirst(nationalArticles, sortLatest).slice(0,50);
+    const international = sortBanglaFirst(internationalArticles, sortLatest).slice(0,50);
 
     const categoryKeys = ['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology'];
     const categories = Object.fromEntries(categoryKeys.map(key => {
-      const matching = articles.filter(article => article.category === key).sort(sortLatest);
+      const matching = sortBanglaFirst(articles.filter(article => article.category === key), sortLatest);
       if (key === 'Cricket' || key === 'Football') {
-        matching.sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || sortLatest(a,b));
+        // sortBanglaFirst already prioritizes Bangla headlines.
       }
       return [key, matching.slice(0,60)];
     }));
-    const continental = internationalArticles
-      .map(article => ({...article, category:'Continental News'}))
-      .sort(sortLatest).slice(0,60);
+    const continental = sortBanglaFirst(internationalArticles.map(article => ({...article, category:'Continental News'})), sortLatest).slice(0,60);
 
     // Source diagnostics.
     const sourceDiagnostics = results.map(result => ({
