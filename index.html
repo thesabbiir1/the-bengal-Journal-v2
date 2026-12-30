@@ -24,6 +24,8 @@
 --line:#e5e5e5;
 --soft:#f7f7f6;
 --accent:#843d32;
+--reader-title-color:#292929;
+--reader-summary-color:#4a4a4a;
 --serif:'Playfair Display',Georgia,serif;
 --masthead-serif:'Playfair Display',Georgia,serif;
 --bangla:'Noto Serif Bengali',serif;
@@ -142,11 +144,11 @@ padding:20px 0;border-bottom:1px solid var(--line);min-width:0
 }
 
 .news-card h3{
-font-size:var(--reader-title-size,16px);line-height:1.7;font-weight:600;margin:0 0 10px;color:#000000
+font-size:var(--reader-title-size,16px);line-height:1.7;font-weight:600;margin:0 0 10px;color:var(--reader-title-color)
 }
 
 .news-card p{
-font-size:calc(var(--reader-title-size,16px) * .6875);line-height:1.9;color:#000000;margin:0 0 12px
+font-size:calc(var(--reader-title-size,16px) * .6875);line-height:1.9;color:var(--reader-summary-color);margin:0 0 12px
 }
 
 .reader-controls{
