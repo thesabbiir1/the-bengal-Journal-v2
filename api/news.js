@@ -35,7 +35,7 @@ const SOURCE_LIST = [
   { name:'Jago News 24', domain:'jagonews24.com', type:'bangladesh', feeds:['https://www.jagonews24.com/rss/rss.xml'] },
   { name:'RisingBD', domain:'risingbd.com', type:'bangladesh', feeds:['https://www.risingbd.com/rss/rss.xml'] },
   { name:'Sarabangla', domain:'sarabangla.net', type:'bangladesh', feeds:['https://sarabangla.net/feed/'] },
-  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/feeds/latest','https://www.thedailystar.net/news/rss.xml'] },
+  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/feeds/latest','https://www.thedailystar.net/news/rss.xml','https://www.thedailystar.net/rss'] },
   { name:'Dhaka Tribune', domain:'dhakatribune.com', type:'bangladesh', feeds:['https://www.dhakatribune.com/feed','https://www.dhakatribune.com/rss.xml'] },
   { name:'bdnews24.com', domain:'bdnews24.com', type:'bangladesh', feeds:['https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true','https://prod-qt-images.s3.amazonaws.com/production/bdnews24-english/feed.xml'] },
   { name:'The Business Standard', domain:'tbsnews.net', type:'bangladesh', feeds:['https://www.tbsnews.net/feed','https://www.tbsnews.net/top-news/rss.xml','https://www.tbsnews.net/rss.xml'] },
@@ -48,7 +48,7 @@ const SOURCE_LIST = [
   { name:'Somoy News', domain:'somoynews.tv', type:'bangladesh', feeds:['https://www.somoynews.tv/rss.xml'] },
 
   { name:'Bangla News 24', domain:'banglanews24.com', type:'bangladesh', feeds:['https://www.banglanews24.com/rss/rss.xml'] },
-  { name:'BD24Live', domain:'bd24live.com', type:'bangladesh', feeds:['https://www.bd24live.com/feed'] },
+  { name:'BD24Live', domain:'bd24live.com', type:'bangladesh', feeds:['https://www.bd24live.com/feed','https://www.bd24live.com/bangla/feed'] },
   { name:'Barta24', domain:'barta24.com', type:'bangladesh', feeds:['https://barta24.com/feed/'] },
   { name:'BBC News Bangla', domain:'bbc.com/bengali', type:'international', feeds:['https://feeds.bbci.co.uk/bengali/rss.xml'] },
   { name:'Jamuna TV', domain:'youtube.com', type:'bangladesh', feeds:['https://www.youtube.com/feeds/videos.xml?channel_id=UCN6sm8iHiPd0cnoUardDAnw'] },
@@ -83,6 +83,15 @@ const SOURCES = SOURCE_LIST;
 // ==========================================
 
 function cleanText(value = '') {
+  // RSS parsers may return namespaced fields as objects rather than strings.
+  // Extract their textual payload safely instead of coercing an object to String.
+  if (value == null) return '';
+  if (Array.isArray(value)) value = value.map(cleanText).filter(Boolean).join(' ');
+  else if (typeof value === 'object') {
+    value = value.value ?? value._ ?? value['#text'] ?? value.content ?? value.text ?? '';
+    if (typeof value === 'object') return cleanText(value);
+  }
+
   return String(value)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
