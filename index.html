@@ -235,7 +235,7 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 <nav aria-label="Main news navigation">
 <a href="#top20-tab" class="active" aria-current="page" data-tab-link="top20">Top 20 News</a>
 <a href="#today-tab" data-tab-link="today">Today</a>
-<a href="#recent-tab" data-tab-link="recent">Recent</a>
+<a href="#recent-tab" data-tab-link="recent">Last 72 Hours</a>
 <a href="#international-tab" data-tab-link="international">International</a>
 </nav>
 
@@ -282,7 +282,7 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 </section>
 
 <section class="tab-panel" id="recent-panel" role="tabpanel" aria-labelledby="recent-tab" hidden>
-<div class="section-heading"><h2>সর্বশেষ সংবাদ</h2><span>RECENT · LATEST FIRST</span></div>
+<div class="section-heading"><h2>Last 72 Hours</h2><span>PREVIOUS 48 HOURS · 24–72H AGO</span></div>
 <div id="recent-content" class="message">সংবাদ লোড হচ্ছে…</div>
 </section>
 
@@ -533,7 +533,7 @@ document.getElementById('today').textContent=
 data.date?`TODAY · ${data.date}`:"TODAY'S EDITION";
 
 document.getElementById('count').textContent=
-`Top 20 ${topCount} · Today ${todayCount} · Recent ${recentCount} · International ${internationalCount}`;
+`Top 20 ${topCount} · Today (24h) ${todayCount} · Last 72 Hours ${recentCount} · International ${internationalCount}`;
 
 const updated=data.updatedAt?new Date(data.updatedAt):null;
 
