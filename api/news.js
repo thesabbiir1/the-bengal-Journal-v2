@@ -510,9 +510,7 @@ export default async function handler(req, res) {
       .filter(article => !article.published || (nowMs - new Date(article.published).getTime()) <= 48 * 3600000)
       .sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || b.importance - a.importance || sortLatest(a,b))
       .slice(0,20);
-    const todayNews = nationalArticles
-      .filter(article => dateInDhaka(article.published) === today)
-      .pipe
+    const todayNews = sortBanglaFirst(nationalArticles.filter(article => dateInDhaka(article.published) === today), sortLatest).slice(0,50);
     const todayTop = sortBanglaFirst(nationalArticles.filter(article => dateInDhaka(article.published) === today), (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
     const recent = sortBanglaFirst(nationalArticles, sortLatest).slice(0,50);
     const international = sortBanglaFirst(internationalArticles, sortLatest).slice(0,50);
