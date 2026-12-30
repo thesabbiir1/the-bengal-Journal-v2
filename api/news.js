@@ -15,39 +15,67 @@ const TZ = 'Asia/Dhaka';
 // ==========================================
 
 const SOURCE_LIST = [
-  // Bangladesh — 20 newspapers
-  { name: 'Prothom Alo', domain: 'prothomalo.com', feeds: ['https://www.prothomalo.com/feed/'] },
-  { name: 'Bangladesh Pratidin', domain: 'bd-pratidin.com', feeds: ['https://www.bd-pratidin.com/rss.xml'] },
-  { name: 'Jugantor', domain: 'jugantor.com', feeds: ['https://www.jugantor.com/feed/rss.xml', 'https://www.jugantor.com/rss.xml'] },
-  { name: 'Kaler Kantho', domain: 'kalerkantho.com', feeds: ['https://www.kalerkantho.com/rss.xml'] },
-  { name: 'The Daily Ittefaq', domain: 'ittefaq.com.bd', feeds: ['https://www.ittefaq.com.bd/rss.xml'] },
-  { name: 'Samakal', domain: 'samakal.com', feeds: ['https://samakal.com/feed', 'https://samakal.com/rss.xml'] },
-  { name: 'Janakantha', domain: 'dailyjanakantha.com', feeds: ['https://www.dailyjanakantha.com/rss.xml'] },
-  { name: 'Amader Shomoy', domain: 'dainikamadershomoy.com', feeds: ['https://www.dainikamadershomoy.com/feed'] },
-  { name: 'Manab Zamin', domain: 'mzamin.com', feeds: ['https://mzamin.com/rss.xml'] },
-  { name: 'Bhorer Kagoj', domain: 'bhorerkagoj.com', feeds: ['https://www.bhorerkagoj.com/feed'] },
-  { name: 'The Sangbad', domain: 'sangbad.net.bd', feeds: ['https://sangbad.net.bd/feed/'] },
-  { name: 'Daily Inqilab', domain: 'dailyinqilab.com', feeds: ['https://www.dailyinqilab.com/feed'] },
-  { name: 'Alokito Bangladesh', domain: 'alokitobangladesh.com', feeds: ['https://www.alokitobangladesh.com/feed'] },
-  { name: 'Bonik Barta', domain: 'bonikbarta.net', feeds: ['https://bonikbarta.net/feed'] },
-  { name: 'Desh Rupantor', domain: 'deshrupantor.com', feeds: ['https://www.deshrupantor.com/feed'] },
-  { name: 'Ajker Patrika', domain: 'ajkerpatrika.com', feeds: ['https://www.ajkerpatrika.com/feed'] },
-  { name: 'Daily Naya Diganta', domain: 'dailynayadiganta.com', feeds: ['https://www.dailynayadiganta.com/rss.xml'] },
-  { name: 'Jaijaidin', domain: 'jaijaidinbd.com', feeds: ['https://www.jaijaidinbd.com/feed'] },
-  { name: 'Kalbela', domain: 'kalbela.com', feeds: ['https://www.kalbela.com/feed'] },
-  { name: 'Amar Desh', domain: 'amardesh.com', feeds: ['https://www.amardesh.com/feed'] },
+  // Bangladesh — Bangla-first publishers
+  { name:'Prothom Alo', domain:'prothomalo.com', type:'bangladesh', feeds:['https://www.prothomalo.com/feed/'] },
+  { name:'Bangladesh Pratidin', domain:'bd-pratidin.com', type:'bangladesh', feeds:['https://www.bd-pratidin.com/rss.xml'] },
+  { name:'Jugantor', domain:'jugantor.com', type:'bangladesh', feeds:['https://www.jugantor.com/feed/rss.xml','https://www.jugantor.com/rss.xml'] },
+  { name:'Kaler Kantho', domain:'kalerkantho.com', type:'bangladesh', feeds:['https://www.kalerkantho.com/rss.xml'] },
+  { name:'The Daily Ittefaq', domain:'ittefaq.com.bd', type:'bangladesh', feeds:['https://www.ittefaq.com.bd/rss.xml'] },
+  { name:'Samakal', domain:'samakal.com', type:'bangladesh', feeds:['https://samakal.com/feed','https://samakal.com/rss.xml'] },
+  { name:'Janakantha', domain:'dailyjanakantha.com', type:'bangladesh', feeds:['https://www.dailyjanakantha.com/rss.xml'] },
+  { name:'Amader Shomoy', domain:'dainikamadershomoy.com', type:'bangladesh', feeds:['https://www.dainikamadershomoy.com/feed'] },
+  { name:'Manab Zamin', domain:'mzamin.com', type:'bangladesh', feeds:['https://mzamin.com/rss.xml'] },
+  { name:'Bhorer Kagoj', domain:'bhorerkagoj.com', type:'bangladesh', feeds:['https://www.bhorerkagoj.com/feed'] },
+  { name:'The Sangbad', domain:'sangbad.net.bd', type:'bangladesh', feeds:['https://sangbad.net.bd/feed/'] },
+  { name:'Daily Inqilab', domain:'dailyinqilab.com', type:'bangladesh', feeds:['https://www.dailyinqilab.com/feed'] },
+  { name:'Alokito Bangladesh', domain:'alokitobangladesh.com', type:'bangladesh', feeds:['https://www.alokitobangladesh.com/feed'] },
+  { name:'Bonik Barta', domain:'bonikbarta.net', type:'bangladesh', feeds:['https://bonikbarta.net/feed'] },
+  { name:'Desh Rupantor', domain:'deshrupantor.com', type:'bangladesh', feeds:['https://www.deshrupantor.com/feed'] },
+  { name:'Ajker Patrika', domain:'ajkerpatrika.com', type:'bangladesh', feeds:['https://www.ajkerpatrika.com/feed'] },
+  { name:'Daily Naya Diganta', domain:'dailynayadiganta.com', type:'bangladesh', feeds:['https://www.dailynayadiganta.com/rss.xml'] },
+  { name:'Jaijaidin', domain:'jaijaidinbd.com', type:'bangladesh', feeds:['https://www.jaijaidinbd.com/feed'] },
+  { name:'Kalbela', domain:'kalbela.com', type:'bangladesh', feeds:['https://www.kalbela.com/feed'] },
+  { name:'Amar Desh', domain:'amardesh.com', type:'bangladesh', feeds:['https://www.amardesh.com/feed'] },
+  { name:'Bangla Tribune', domain:'banglatribune.com', type:'bangladesh', feeds:['https://www.banglatribune.com/feed'] },
+  { name:'Dhaka Post', domain:'dhakapost.com', type:'bangladesh', feeds:['https://www.dhakapost.com/rss.xml'] },
+  { name:'Jago News 24', domain:'jagonews24.com', type:'bangladesh', feeds:['https://www.jagonews24.com/rss/rss.xml'] },
+  { name:'RisingBD', domain:'risingbd.com', type:'bangladesh', feeds:['https://www.risingbd.com/rss/rss.xml'] },
+  { name:'Sarabangla', domain:'sarabangla.net', type:'bangladesh', feeds:['https://sarabangla.net/feed/'] },
+  { name:'The Daily Star', domain:'thedailystar.net', type:'bangladesh', feeds:['https://www.thedailystar.net/frontpage/rss.xml','https://www.thedailystar.net/news/rss.xml'] },
+  { name:'Dhaka Tribune', domain:'dhakatribune.com', type:'bangladesh', feeds:['https://www.dhakatribune.com/feed'] },
+  { name:'bdnews24.com', domain:'bdnews24.com', type:'bangladesh', feeds:['https://bdnews24.com/?widgetName=rssfeed&widgetId=1150&getXmlFeed=true'] },
+  { name:'The Business Standard', domain:'tbsnews.net', type:'bangladesh', feeds:['https://www.tbsnews.net/rss.xml'] },
+  { name:'New Age', domain:'newagebd.net', type:'bangladesh', feeds:['https://www.newagebd.net/rss.xml'] },
+  { name:'The Financial Express', domain:'thefinancialexpress.com.bd', type:'bangladesh', feeds:['https://thefinancialexpress.com.bd/feed'] },
+  { name:'BSS News', domain:'bssnews.net', type:'bangladesh', feeds:['https://www.bssnews.net/rss.xml'] },
+  { name:'UNB', domain:'unb.com.bd', type:'bangladesh', feeds:['https://unb.com.bd/rss.xml'] },
+  { name:'Daily Observer', domain:'observerbd.com', type:'bangladesh', feeds:['https://www.observerbd.com/rss.xml'] },
+  { name:'Dhaka Mail', domain:'dhakamail.com', type:'bangladesh', feeds:['https://dhakamail.com/feed'] },
+  { name:'Somoy News', domain:'somoynews.tv', type:'bangladesh', feeds:['https://www.somoynews.tv/rss.xml'] },
 
-  // International — 4 sources
-  { name: 'BBC News', domain: 'bbc.com', feeds: ['https://feeds.bbci.co.uk/news/world/rss.xml'] },
-  { name: 'The Guardian', domain: 'theguardian.com', feeds: ['https://www.theguardian.com/world/rss'] },
-  { name: 'Al Jazeera', domain: 'aljazeera.com', feeds: ['https://www.aljazeera.com/xml/rss/all.xml'] },
-  { name: 'Reuters', domain: 'reuters.com', feeds: ['https://feeds.reuters.com/reuters/worldNews'] }
+  // International — global, business, science and sport
+  { name:'BBC News', domain:'bbc.com', type:'international', feeds:['https://feeds.bbci.co.uk/news/world/rss.xml'] },
+  { name:'The Guardian', domain:'theguardian.com', type:'international', feeds:['https://www.theguardian.com/world/rss'] },
+  { name:'Al Jazeera', domain:'aljazeera.com', type:'international', feeds:['https://www.aljazeera.com/xml/rss/all.xml'] },
+  { name:'Reuters', domain:'reuters.com', type:'international', feeds:['https://feeds.reuters.com/reuters/worldNews'] },
+  { name:'Associated Press', domain:'apnews.com', type:'international', feeds:['https://apnews.com/hub/ap-top-news?output=rss'] },
+  { name:'CNN', domain:'cnn.com', type:'international', feeds:['http://rss.cnn.com/rss/edition_world.rss'] },
+  { name:'NPR', domain:'npr.org', type:'international', feeds:['https://feeds.npr.org/1004/rss.xml'] },
+  { name:'France 24', domain:'france24.com', type:'international', feeds:['https://www.france24.com/en/rss'] },
+  { name:'DW News', domain:'dw.com', type:'international', feeds:['https://rss.dw.com/rdf/rss-en-all'] },
+  { name:'The Washington Post', domain:'washingtonpost.com', type:'international', feeds:['https://feeds.washingtonpost.com/rss/world'] },
+  { name:'The New York Times', domain:'nytimes.com', type:'international', feeds:['https://rss.nytimes.com/services/xml/rss/nyt/World.xml'] },
+  { name:'The Independent', domain:'independent.co.uk', type:'international', feeds:['https://www.independent.co.uk/news/world/rss'] },
+  { name:'The Economist', domain:'economist.com', type:'international', feeds:['https://www.economist.com/the-world-this-week/rss.xml'] },
+  { name:'CNBC', domain:'cnbc.com', type:'international', feeds:['https://www.cnbc.com/id/100003114/device/rss/rss.html'] },
+  { name:'Financial Times', domain:'ft.com', type:'international', feeds:['https://www.ft.com/world?format=rss'] },
+  { name:'The Verge', domain:'theverge.com', type:'international', feeds:['https://www.theverge.com/rss/index.xml'] },
+  { name:'ScienceDaily', domain:'sciencedaily.com', type:'international', feeds:['https://www.sciencedaily.com/rss/all.xml'] },
+  { name:'ESPN', domain:'espn.com', type:'international', feeds:['https://www.espn.com/espn/rss/news'] },
+  { name:'Sky Sports', domain:'skysports.com', type:'international', feeds:['https://www.skysports.com/rss/12040'] },
+  { name:'ICC Cricket', domain:'icc-cricket.com', type:'international', feeds:['https://www.icc-cricket.com/rss'] }
 ];
-
-const SOURCES = SOURCE_LIST.map((source, index) => ({
-  ...source,
-  type: index < 20 ? 'bangladesh' : 'international'
-}));
+const SOURCES = SOURCE_LIST;
 
 // ==========================================
 // 2. TEXT AND URL HELPERS
@@ -123,6 +151,7 @@ async function readFeed(feedUrl, source) {
 
     const summary = cleanText(
       item.contentSnippet ||
+      item['content:encoded'] ||
       item.summary ||
       item.description ||
       item.content ||
@@ -145,14 +174,14 @@ async function readFeed(feedUrl, source) {
       title.length < 5 ||
       !url ||
       !summary ||
-      summary.length < 25
+      summary.length < 40 || normalizeTitle(summary) === normalizeTitle(title)
     ) {
       return null;
     }
 
     return {
       title,
-      summary: summary.slice(0, 650),
+      summary: summary.slice(0, 520),
       url,
       published:
         parsedDate && !Number.isNaN(parsedDate.getTime())
@@ -306,33 +335,35 @@ function mergeDuplicates(items) {
 // ==========================================
 
 const CATEGORY_RULES = [
-  ['Political', /নির্বাচন|ভোট|রাজনীতি|রাজনৈতিক|সংসদ|মন্ত্রিসভা|প্রধানমন্ত্রী|রাষ্ট্রপতি|বিএনপি|জামায়াত|ইসি|politic|election|parliament|minister|prime minister|president|government|opposition|diplomacy/i],
-
-  ['Business & Economy', /অর্থনীতি|ব্যবসা|বাণিজ্য|শেয়ারবাজার|পুঁজিবাজার|ব্যাংক|ডলার|রেমিট্যান্স|রপ্তানি|আমদানি|মূল্যস্ফীতি|বাজেট|business|economy|market|stock|bank|dollar|currency|inflation|trade|export|import|finance|budget|gdp/i],
-
-  ['Science & Technology', /প্রযুক্তি|বিজ্ঞান|কৃত্রিম বুদ্ধিমত্তা|এআই|ইন্টারনেট|সাইবার|মহাকাশ|গবেষণা|আবিষ্কার|রোবট|technology|science|artificial intelligence|\bAI\b|internet|cyber|space|research|robot|software|innovation/i],
-
-  ['Sports', /খেলা|ক্রিকেট|ফুটবল|টেস্ট|টি-টোয়েন্টি|বিশ্বকাপ|অলিম্পিক|বিপিএল|আইপিএল|ম্যাচ|গোল|উইকেট|রান|sports|cricket|football|soccer|tennis|world cup|olympic|match|goal|wicket/i],
-
-  ['Culture & Entertainment', /বিনোদন|সিনেমা|চলচ্চিত্র|নাটক|সংগীত|গান|অভিনেতা|অভিনেত্রী|শিল্পী|সংস্কৃতি|সাহিত্য|তারকা|entertainment|film|movie|cinema|music|actor|actress|culture|literature|celebrity|festival/i],
-
-  ['International', /যুক্তরাষ্ট্র|আমেরিকা|চীন|রাশিয়া|ইউক্রেন|গাজা|ইসরায়েল|ফিলিস্তিন|জাতিসংঘ|ভারত|পাকিস্তান|মিয়ানমার|ইরান|আন্তর্জাতিক|united states|america|china|russia|ukraine|gaza|israel|palestine|united nations|india|pakistan|myanmar|iran|global|foreign/i]
+  ['Cricket', /ক্রিকেট|ক্রিকেটার|উইকেট|ব্যাটসম্যান|বোলার|রান|টেস্ট ক্রিকেট|টি-টোয়েন্টি|বিপিএল|আইপিএল|cricket|cricketer|wicket|batter|bowler|innings|test match|t20|ipl|bpl/i],
+  ['Football', /ফুটবল|সকার|গোলরক্ষক|গোল|ফিফা|উয়েফা|প্রিমিয়ার লিগ|চ্যাম্পিয়ন্স লিগ|football|soccer|fifa|uefa|premier league|champions league/i],
+  ['Movies', /সিনেমা|চলচ্চিত্র|মুভি|বক্স অফিস|কান চলচ্চিত্র|অস্কার|ফিল্ম|movie|film|box office|cinema|oscars|cannes film/i],
+  ['Entertainment', /বিনোদন|নাটক|সংগীত|গান|অভিনেতা|অভিনেত্রী|শিল্পী|তারকা|concert|music|actor|actress|celebrity|entertainment|television|streaming|showbiz/i],
+  ['World Politics', /বিশ্ব রাজনীতি|আন্তর্জাতিক রাজনীতি|হোয়াইট হাউস|ক্রেমলিন|যুক্তরাষ্ট্রের নির্বাচন|ইউরোপীয় ইউনিয়ন|ন্যাটো|জাতিসংঘ|রাষ্ট্রপ্রধান|কূটনীতি|white house|kremlin|world politics|geopolitic|nato|united nations|diplomacy|sanctions|presidential election|government coalition/i],
+  ['World Economy', /বিশ্ব অর্থনীতি|বৈশ্বিক অর্থনীতি|বিশ্ববাজার|শেয়ারবাজার|পুঁজিবাজার|সুদের হার|কেন্দ্রীয় ব্যাংক|মুদ্রাস্ফীতি|রপ্তানি|আমদানি|global economy|world economy|stock market|markets|central bank|interest rate|inflation|trade|tariff|gdp|recession|finance|business/i],
+  ['Science', /বিজ্ঞান|গবেষণা|আবিষ্কার|মহাকাশ|জ্যোতির্বিজ্ঞান|জীববিজ্ঞান|পদার্থবিজ্ঞান|scientific|science|research|discovery|astronomy|biology|physics|space exploration/i],
+  ['Technology', /প্রযুক্তি|কৃত্রিম বুদ্ধিমত্তা|এআই|সাইবার|সফটওয়্যার|স্মার্টফোন|চিপ|রোবট|ইন্টারনেট|artificial intelligence|technology|tech|cyber|software|smartphone|chip|robot|internet|startup|app|semiconductor/i]
 ];
-
 function categorize(article) {
   const text = `${article.title || ''} ${article.summary || ''}`;
-
-  for (const [category, pattern] of CATEGORY_RULES) {
-    if (pattern.test(text)) {
-      return category;
-    }
-  }
-
-  if (article.sourceType === 'international') {
-    return 'International';
-  }
-
-  return 'National';
+  for (const [category, pattern] of CATEGORY_RULES) if (pattern.test(text)) return category;
+  return article.sourceType === 'international' ? 'Continental News' : 'National';
+}
+function detectContinent(article) {
+  const text = `${article.title || ''} ${article.summary || ''}`.toLowerCase();
+  const regions = [
+    ['Asia', /bangladesh|india|pakistan|china|japan|south korea|north korea|taiwan|nepal|bhutan|sri lanka|myanmar|thailand|vietnam|indonesia|malaysia|singapore|philippines|afghanistan|iran|iraq|saudi|israel|palestine|gaza|qatar|uae|asia|ঢাকা|বাংলাদেশ|ভারত|চীন|পাকিস্তান|জাপান|ইরান|ইসরায়েল|ফিলিস্তিন/i],
+    ['Europe', /europe|ukraine|russia|france|germany|united kingdom|britain|italy|spain|poland|sweden|norway|finland|netherlands|belgium|switzerland|european union|ইউরোপ|রাশিয়া|ইউক্রেন|ফ্রান্স|জার্মানি/i],
+    ['Africa', /africa|nigeria|kenya|ethiopia|sudan|south africa|egypt|ghana|somalia|congo|african union|আফ্রিকা|সুদান|মিশর/i],
+    ['North America', /united states|\busa\b|america|canada|mexico|greenland|north america|যুক্তরাষ্ট্র|আমেরিকা|কানাডা|মেক্সিকো/i],
+    ['South America', /brazil|argentina|chile|colombia|peru|venezuela|uruguay|ecuador|south america|ব্রাজিল|আর্জেন্টিনা/i],
+    ['Oceania', /australia|new zealand|fiji|papua new guinea|oceania|অস্ট্রেলিয়া|নিউজিল্যান্ড/i]
+  ];
+  for (const [continent, pattern] of regions) if (pattern.test(text)) return continent;
+  return 'Global';
+}
+function isBanglaArticle(article) {
+  return /[\u0980-\u09FF]/.test(`${article.title || ''} ${article.summary || ''}`);
 }
 
 // ==========================================
@@ -448,39 +479,38 @@ export default async function handler(req, res) {
       article.importance = importanceScore(article, nowMs);
     }
 
-    // Separate National and International.
-    const nationalArticles = articles.filter(
-      article => article.sourceType === 'bangladesh'
-    );
+    // Separate domestic and international reporting.
+    const nationalArticles = articles.filter(article => article.sourceType === 'bangladesh');
+    const internationalArticles = articles.filter(article => article.sourceType === 'international');
+    const sortLatest = (a,b) => new Date(b.published || 0) - new Date(a.published || 0);
+    for (const article of articles) {
+      article.continent = article.sourceType === 'international' ? detectContinent(article) : 'Bangladesh';
+    }
 
-    const internationalArticles = articles.filter(
-      article => article.sourceType === 'international'
-    );
-
-    // Latest publication first.
-    const sortLatest = (a, b) =>
-      new Date(b.published || 0) -
-      new Date(a.published || 0);
-
-    nationalArticles.sort(sortLatest);
-    internationalArticles.sort(sortLatest);
-
-    // Today's Top 20 — Bangladesh only.
+    const top20 = articles
+      .filter(article => !article.published || (nowMs - new Date(article.published).getTime()) <= 48 * 3600000)
+      .sort((a,b) => b.importance - a.importance || sortLatest(a,b))
+      .slice(0,20);
+    const todayNews = nationalArticles
+      .filter(article => dateInDhaka(article.published) === today)
+      .sort(sortLatest).slice(0,50);
     const todayTop = nationalArticles
-      .filter(article =>
-        dateInDhaka(article.published) === today
-      )
-      .sort((a, b) =>
-        b.importance - a.importance ||
-        sortLatest(a, b)
-      )
-      .slice(0, 20);
+      .filter(article => dateInDhaka(article.published) === today)
+      .sort((a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
+    const recent = nationalArticles.slice(0,50);
+    const international = internationalArticles.slice(0,50);
 
-    // Latest 25 Bangladesh articles.
-    const recent = nationalArticles.slice(0, 25);
-
-    // Latest 25 International articles.
-    const international = internationalArticles.slice(0, 25);
+    const categoryKeys = ['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology'];
+    const categories = Object.fromEntries(categoryKeys.map(key => {
+      const matching = articles.filter(article => article.category === key).sort(sortLatest);
+      if (key === 'Cricket' || key === 'Football') {
+        matching.sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || sortLatest(a,b));
+      }
+      return [key, matching.slice(0,60)];
+    }));
+    const continental = internationalArticles
+      .map(article => ({...article, category:'Continental News'}))
+      .sort(sortLatest).slice(0,60);
 
     // Source diagnostics.
     const sourceDiagnostics = results.map(result => ({
@@ -498,20 +528,27 @@ export default async function handler(req, res) {
 
     // Final response.
     return res.status(200).json({
+      top20,
+      today: todayNews,
       todayTop,
       recent,
       international,
+      categories,
+      continental,
 
       // Compatibility fields.
       top: todayTop.slice(0, 12),
       more: recent,
 
       sourcesConfigured: SOURCES.length,
+      sourcesByType: { bangladesh: SOURCES.filter(s => s.type === 'bangladesh').length, international: SOURCES.filter(s => s.type === 'international').length },
       sourcesWorking: workingSources.length,
       workingSources,
       sourceDiagnostics,
 
       total: articles.length,
+      categoryCounts: Object.fromEntries(Object.entries(categories).map(([key,value]) => [key,value.length])),
+      continentalCount: continental.length,
       nationalTotal: nationalArticles.length,
       internationalTotal: internationalArticles.length,
 
