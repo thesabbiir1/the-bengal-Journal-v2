@@ -1,11 +1,11 @@
 
-const CACHE_NAME = 'bengal-journal-v1';
+const CACHE_NAME = 'bengal-journal-v2';
 
 const APP_FILES = [
   '/',
   '/manifest.json',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icon-192.png',
+  '/icon-512.png'
 ];
 
 // Install
@@ -35,13 +35,12 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // Only handle requests from this website
   if (url.origin !== self.location.origin) return;
 
   // Never cache news API responses
   if (url.pathname.startsWith('/api/')) return;
 
-  // HTML pages: Network first
+  // HTML: Network first
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -62,7 +61,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Other same-origin files: Cache first
+  // Other files: Cache first
   event.respondWith(
     caches.match(request).then(cached => {
       if (cached) return cached;
