@@ -70,6 +70,8 @@ nav a{
 font-size:12px;text-decoration:none;color:#444;transition:color .2s
 }
 nav a:hover{color:var(--accent)}
+nav a.active{color:var(--ink);font-weight:700;position:relative}
+nav a.active:after{content:'';position:absolute;left:0;right:0;bottom:-16px;height:2px;background:var(--ink)}
 
 .status{
 display:flex;justify-content:space-between;gap:12px;
@@ -231,7 +233,7 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 </header>
 
 <nav aria-label="Main news navigation">
-<a href="#top20-tab" data-tab-link="top20">Top 20 News</a>
+<a href="#top20-tab" class="active" aria-current="page" data-tab-link="top20">Top 20 News</a>
 <a href="#today-tab" data-tab-link="today">Today</a>
 <a href="#recent-tab" data-tab-link="recent">Recent</a>
 <a href="#international-tab" data-tab-link="international">International</a>
@@ -251,13 +253,6 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 প্রতিদিনের গুরুত্বপূর্ণ ঘটনাগুলো জানার একটি সহজ মাধ্যম।
 </p>
 </section>
-
-<div class="tabs main-tabs" role="tablist" aria-label="Main news tabs">
-<button class="tab-button active" id="top20-tab" role="tab" aria-selected="true" aria-controls="top20-panel" data-tab="top20">Top 20 News</button>
-<button class="tab-button" id="today-tab" role="tab" aria-selected="false" aria-controls="today-panel" data-tab="today">Today</button>
-<button class="tab-button" id="recent-tab" role="tab" aria-selected="false" aria-controls="recent-panel" data-tab="recent">Recent</button>
-<button class="tab-button" id="international-tab" role="tab" aria-selected="false" aria-controls="international-panel" data-tab="international">International</button>
-</div>
 
 <div class="explore-heading">
 <span>FOR MORE EXPLORE</span>
@@ -483,6 +478,12 @@ return valid.length;
 }
 
 function selectTab(name){
+document.querySelectorAll('nav [data-tab-link]').forEach(link=>{
+const active=link.dataset.tabLink===name;
+link.classList.toggle('active',active);
+if(active) link.setAttribute('aria-current','page');
+else link.removeAttribute('aria-current');
+});
 document.querySelectorAll('.tab-button').forEach(button=>{
 const active=button.dataset.tab===name;
 button.classList.toggle('active',active);
