@@ -112,14 +112,20 @@ function safeHttpUrl(value) {
   }
 }
 
-function googleFallback(source) {
-  const query = encodeURIComponent(`site:${source.domain}`);
-
-  if (source.type === 'international') {
-    return `https://news.google.com/rss/search?q=${query}&hl=en&gl=US&ceid=US:en`;
-  }
-
-  return `https://news.google.com/rss/search?q=${query}&hl=bn&gl=BD&ceid=BD:bn`;
+function googleFallbacks(source) {
+  const language = source.type === 'international'
+    ? { hl:'en', gl:'US', ceid:'US:en' }
+    : { hl:'bn', gl:'BD', ceid:'BD:bn' };
+  const queries = [
+    `site:${source.domain}`,
+    `"${source.name}" news`,
+    source.type === 'international'
+      ? `${source.name} latest news`
+      : `${source.name} বাংলাদেশ খবর`
+  ];
+  return queries.map(query =>
+    `https://news.google.com/rss/search?q=${encodeURIComponent(query)}&hl=${language.hl}&gl=${language.gl}&ceid=${language.ceid}`
+  );
 }
 
 // ==========================================
@@ -203,10 +209,10 @@ async function readFeed(feedUrl, source) {
 // ==========================================
 
 async function fetchSource(source) {
-  const urls = [
-    ...source.feeds,
-    googleFallback(source)
-  ];
+  // Try publisher feeds first, then several Google News RSS discovery queries.
+  // This gives blocked or retired publisher feeds a replacement path without
+  // silently relabelling another publisher's articles as the original source.
+  const urls = [...new Set([...source.feeds, ...googleFallbacks(source)])];
 
   try {
     const result = await Promise.any(
