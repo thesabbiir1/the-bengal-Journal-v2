@@ -15,7 +15,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&family=Bodoni+Moda:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -25,6 +25,7 @@
 --soft:#f7f7f6;
 --accent:#843d32;
 --serif:'Playfair Display',Georgia,serif;
+--masthead-serif:'Bodoni Moda','Times New Roman',serif;
 --bangla:'Noto Serif Bengali',serif;
 --sans:'Inter',Arial,sans-serif
 }
@@ -49,8 +50,13 @@ font:10px var(--sans);letter-spacing:.22em;color:var(--muted);
 text-transform:uppercase
 }
 .masthead h1{
-font:800 clamp(42px,7vw,76px)/1.05 var(--serif);
-letter-spacing:-.055em;margin:12px 0 8px
+font:800 clamp(43px,7.2vw,82px)/.98 var(--masthead-serif);
+letter-spacing:-.045em;margin:12px 0 7px;
+font-feature-settings:'kern' 1,'liga' 1;
+}
+.masthead-credit{
+font:10px var(--sans);letter-spacing:.045em;color:var(--muted);
+margin:0 0 10px;
 }
 .masthead p{
 font:11px var(--sans);letter-spacing:.06em;color:var(--muted);margin:0
@@ -210,6 +216,7 @@ nav a{font-size:11px}
 <header class="masthead">
 <div class="masthead-label">An Independent News Digest</div>
 <h1>The Bengal Journal</h1>
+<div class="masthead-credit">A Personal Editorial Initiative by SabBir</div>
 <p>Your Daily Window to Bangladesh and the World</p>
 </header>
 
@@ -318,7 +325,7 @@ Loading international news…
 
 <footer>
 <div class="footer-title">The Bengal Journal</div>
-<div class="footer-note">INDEPENDENT DAILY NEWS DIGEST</div>
+<div class="footer-note">A PERSONAL EDITORIAL INITIATIVE BY SABBIR</div>
 </footer>
 
 </div>
