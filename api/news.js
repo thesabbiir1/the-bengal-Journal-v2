@@ -597,9 +597,15 @@ export default async function handler(req, res) {
     // unless the feed metadata identifies it.
     const aggregateByPublisher = await fetchAggregateGoogleSources();
     for (const result of results) {
-      if (result.success) continue;
       const fallbackArticles = aggregateByPublisher.get(result.name) || [];
-      if (fallbackArticles.length) {
+      if (!fallbackArticles.length) continue;
+
+      if (result.success) {
+        // Keep publisher-feed coverage, but supplement it with Google News
+        // results so older calendar-day sections are not limited to the
+        // short rolling window exposed by some publisher RSS feeds.
+        result.articles = [...result.articles, ...fallbackArticles];
+      } else {
         result.success = true;
         result.feed = 'Google News aggregate fallback';
         result.articles = fallbackArticles;
