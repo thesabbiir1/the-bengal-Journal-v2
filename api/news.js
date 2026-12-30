@@ -636,9 +636,22 @@ export default async function handler(req, res) {
       .filter(article => !article.published || (nowMs - new Date(article.published).getTime()) <= 48 * 3600000)
       .sort((a,b) => Number(isBanglaArticle(b)) - Number(isBanglaArticle(a)) || b.importance - a.importance || sortLatest(a,b))
       .slice(0,20);
-    const todayNews = sortBanglaFirst(nationalArticles.filter(article => dateInDhaka(article.published) === today), sortLatest).slice(0,50);
-    const todayTop = sortBanglaFirst(nationalArticles.filter(article => dateInDhaka(article.published) === today), (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
-    const recent = sortBanglaFirst(nationalArticles, sortLatest).slice(0,50);
+    // Use rolling 24-hour windows in Asia/Dhaka time:
+    // Today = 0–24 hours; Last 72 Hours = the two preceding 24-hour blocks (24–72 hours).
+    const articleAgeHours = article => article.published
+      ? (nowMs - new Date(article.published).getTime()) / 3600000
+      : null;
+    const todayArticles = nationalArticles.filter(article => {
+      const age = articleAgeHours(article);
+      return age !== null && age >= 0 && age <= 24;
+    });
+    const previous48Hours = nationalArticles.filter(article => {
+      const age = articleAgeHours(article);
+      return age !== null && age > 24 && age <= 72;
+    });
+    const todayNews = sortBanglaFirst(todayArticles, sortLatest).slice(0,50);
+    const todayTop = sortBanglaFirst(todayArticles, (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
+    const recent = sortBanglaFirst(previous48Hours, sortLatest).slice(0,50);
     const international = sortBanglaFirst(internationalArticles, sortLatest).slice(0,50);
 
     const categoryKeys = ['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology'];
