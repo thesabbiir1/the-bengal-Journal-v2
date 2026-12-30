@@ -54,7 +54,7 @@ const SOURCE_LIST = [
   { name:'Bangla News 24', domain:'banglanews24.com', type:'bangladesh', feeds:['https://www.banglanews24.com/rss/rss.xml'] },
   { name:'BD24Live', domain:'bd24live.com', type:'bangladesh', feeds:['https://www.bd24live.com/feed','https://www.bd24live.com/bangla/feed'] },
   { name:'Barta24', domain:'barta24.com', type:'bangladesh', feeds:['https://barta24.com/feed/'] },
-  { name:'Shomoyer Alo', domain:'shomoyeralo.com', type:'bangladesh', feeds:['https://www.shomoyeralo.com/rss'] },
+  { name:'Shomoyer Alo', domain:'shomoyeralo.com', type:'bangladesh', feeds:['https://www.shomoyeralo.com/rss','https://shomoyeralo.com/rss'] },
   { name:'BBC News Bangla', domain:'bbc.com/bengali', type:'international', feeds:['https://feeds.bbci.co.uk/bengali/rss.xml'] },
   { name:'Jamuna TV', domain:'youtube.com', type:'bangladesh', feeds:['https://www.youtube.com/feeds/videos.xml?channel_id=UCN6sm8iHiPd0cnoUardDAnw'] },
   { name:'BBC Sport Cricket', domain:'bbc.com/sport/cricket', type:'international', feeds:['https://feeds.bbci.co.uk/sport/cricket/rss.xml','https://feeds.bbci.co.uk/sport/rss.xml'] },
@@ -170,6 +170,11 @@ async function readFeed(feedUrl, source) {
   return (feed.items || []).map(item => {
     const title = cleanText(item.title);
 
+    const mediaGroup = item['media:group'] || item.mediaGroup || null;
+    const mediaDescription = Array.isArray(mediaGroup)
+      ? mediaGroup.map(group => group?.['media:description'] ?? group?.mediaDescription ?? '').filter(Boolean)
+      : (mediaGroup?.['media:description'] ?? mediaGroup?.mediaDescription ?? '');
+
     const summaryCandidates = [
       item.contentSnippet,
       item['content:encoded'],
@@ -177,7 +182,7 @@ async function readFeed(feedUrl, source) {
       item.description,
       item.content,
       item['media:description'],
-      item['media:group']?.['media:description'],
+      mediaDescription,
       item['itunes:summary'],
       item['dc:description']
     ]
