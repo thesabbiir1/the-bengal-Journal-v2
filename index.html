@@ -556,9 +556,6 @@ const stored=localStorage.getItem(readerFontStorageKey);
 if(stored!==null)savedReaderFontSize=stored;
 }catch(error){}
 setReaderFontSize(savedReaderFontSize,false);
-readerFontInput.addEventListener('input',()=>{
-if(readerFontInput.value.trim()!=='')setReaderFontSize(readerFontInput.value);
-});
 readerFontInput.addEventListener('change',()=>setReaderFontSize(readerFontInput.value));
 document.getElementById('font-increase').addEventListener('click',()=>setReaderFontSize(Number(readerFontInput.value||16)+1));
 document.getElementById('font-decrease').addEventListener('click',()=>setReaderFontSize(Number(readerFontInput.value||16)-1));
