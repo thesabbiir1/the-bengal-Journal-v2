@@ -142,11 +142,30 @@ padding:20px 0;border-bottom:1px solid var(--line);min-width:0
 }
 
 .news-card h3{
-font-size:16px;line-height:1.7;font-weight:600;margin:0 0 10px;color:#000000
+font-size:var(--reader-title-size,16px);line-height:1.7;font-weight:600;margin:0 0 10px;color:#000000
 }
 
 .news-card p{
-font-size:11px;line-height:1.9;color:#000000;margin:0 0 12px
+font-size:calc(var(--reader-title-size,16px) * .6875);line-height:1.9;color:#000000;margin:0 0 12px
+}
+
+.reader-controls{
+display:flex;align-items:center;justify-content:flex-end;gap:8px;
+padding:12px 0 4px;font:11px var(--sans);color:var(--muted)
+}
+.reader-controls label{letter-spacing:.04em}
+.reader-controls button{
+width:32px;height:30px;border:1px solid var(--line);background:#fff;
+color:var(--ink);font:600 17px var(--sans);cursor:pointer
+}
+.reader-controls button:hover{background:var(--ink);color:#fff}
+.reader-controls input{
+width:58px;height:30px;border:1px solid var(--line);border-radius:0;
+text-align:center;font:12px var(--sans);color:var(--ink);background:#fff
+}
+.reader-controls .unit{margin-left:-5px}
+.reader-controls button:focus-visible,.reader-controls input:focus-visible{
+outline:2px solid var(--accent);outline-offset:2px
 }
 
 .category{
@@ -199,8 +218,8 @@ nav a{font-size:11px}
 .intro{padding:29px 0 23px}
 .intro h2{font-size:21px}
 .news-grid{grid-template-columns:1fr}
-.news-card h3{font-size:17px}
-.news-card p{font-size:12px}
+.news-card h3{font-size:calc(var(--reader-title-size,16px) * 1.0625)}
+.news-card p{font-size:calc(var(--reader-title-size,16px) * .75)}
 .section-heading h2{font-size:15px}
 .tab-button{padding:9px 11px;font-size:10px}
 }
@@ -242,6 +261,14 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 <div class="status">
 <span id="count">সংবাদ লোড হচ্ছে…</span>
 <span id="refresh">সর্বশেষ আপডেট: —</span>
+</div>
+
+<div class="reader-controls" aria-label="News text size controls">
+<label for="reader-font-size">News text size</label>
+<button type="button" id="font-decrease" aria-label="Decrease news text size">−</button>
+<input id="reader-font-size" type="number" min="8" max="100" step="1" value="16" inputmode="numeric" aria-label="Custom news text size in pixels">
+<span class="unit">px</span>
+<button type="button" id="font-increase" aria-label="Increase news text size">+</button>
 </div>
 
 <section class="intro" id="briefing">
@@ -511,6 +538,30 @@ button.addEventListener('click',()=>selectTab(button.dataset.tab));
 document.querySelectorAll('[data-tab-link]').forEach(link=>{
 link.addEventListener('click',()=>selectTab(link.dataset.tabLink));
 });
+
+const readerFontInput=document.getElementById('reader-font-size');
+const readerFontStorageKey='tbj-news-font-size';
+function setReaderFontSize(value,save=true){
+const parsed=Number.parseInt(value,10);
+const size=Math.min(100,Math.max(8,Number.isFinite(parsed)?parsed:16));
+document.documentElement.style.setProperty('--reader-title-size',size+'px');
+readerFontInput.value=String(size);
+if(save){
+try{localStorage.setItem(readerFontStorageKey,String(size));}catch(error){}
+}
+}
+let savedReaderFontSize=16;
+try{
+const stored=localStorage.getItem(readerFontStorageKey);
+if(stored!==null)savedReaderFontSize=stored;
+}catch(error){}
+setReaderFontSize(savedReaderFontSize,false);
+readerFontInput.addEventListener('input',()=>{
+if(readerFontInput.value.trim()!=='')setReaderFontSize(readerFontInput.value);
+});
+readerFontInput.addEventListener('change',()=>setReaderFontSize(readerFontInput.value));
+document.getElementById('font-increase').addEventListener('click',()=>setReaderFontSize(Number(readerFontInput.value||16)+1));
+document.getElementById('font-decrease').addEventListener('click',()=>setReaderFontSize(Number(readerFontInput.value||16)-1));
 
 document.querySelectorAll('[data-recent-period]').forEach(button=>{
   button.addEventListener('click',()=>{
