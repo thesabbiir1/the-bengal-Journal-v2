@@ -256,7 +256,6 @@ font:10px var(--sans);letter-spacing:.2em;color:var(--accent)
 <nav aria-label="Main news navigation">
 <a href="#top20-tab" class="active" aria-current="page" data-tab-link="top20">Top 20 News</a>
 <a href="#today-tab" data-tab-link="today">Today</a>
-<a href="#recent-tab" data-tab-link="recent">Last 72 Hours</a>
 <a href="#international-tab" data-tab-link="international">International</a>
 </nav>
 
@@ -608,7 +607,7 @@ document.getElementById('today').textContent=
 data.date?`TODAY · ${data.date}`:"TODAY'S EDITION";
 
 document.getElementById('count').textContent=
-`Top 20 ${topCount} · Today (24h) ${todayCount} · Last 72 Hours ${recentCount} · International ${internationalCount}`;
+`Top 20 ${topCount} · Today (24h) ${todayCount} · International ${internationalCount}`;
 
 const updated=data.updatedAt?new Date(data.updatedAt):null;
 
