@@ -289,25 +289,12 @@ async function fetchSource(source) {
 // Publisher RSS endpoints are frequently blocked by hosting-provider IPs.
 // Two low-volume Google News feeds provide a shared fallback; stories are
 // attributed only when Google identifies a publisher matching our registry.
-async function fetchAggregateGoogleSources(archiveDate) {
+async function fetchAggregateGoogleSources() {
   const feeds = [
     'https://news.google.com/rss/search?q=Bangladesh%20when%3A7d&hl=en&gl=BD&ceid=BD%3Aen',
     'https://news.google.com/rss/search?q=%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A6%B6%20when%3A7d&hl=bn&gl=BD&ceid=BD%3Abn'
   ];
 
-  // Request a date-bounded archive for the third Last 72 Hours edition.
-  // Google News' after/before operators use an exclusive upper date, so
-  // add one day to before: to include the requested Bangladesh calendar day.
-  if (archiveDate) {
-    const [year, month, day] = archiveDate.split('-').map(Number);
-    const nextDay = new Date(Date.UTC(year, month - 1, day + 1));
-    const beforeDate = nextDay.toISOString().slice(0, 10);
-    const range = `after:${archiveDate} before:${beforeDate}`;
-    feeds.push(
-      `https://news.google.com/rss/search?q=${encodeURIComponent(`Bangladesh ${range}`)}&hl=en&gl=BD&ceid=BD:en`,
-      `https://news.google.com/rss/search?q=${encodeURIComponent(`বাংলাদেশ ${range}`)}&hl=bn&gl=BD&ceid=BD:bn`
-    );
-  }
   const grouped = new Map();
 
   const parsedFeeds = await Promise.allSettled(feeds.map(async feedUrl => {
@@ -547,37 +534,9 @@ function importanceScore(article, nowMs) {
 }
 
 // ==========================================
-// 8. BANGLADESH DATE HELPERS
+// 8. MAIN API HANDLER
 // ==========================================
 
-function dhakaDate(date = new Date()) {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: TZ,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-  }).formatToParts(date);
-
-  const get = type =>
-    parts.find(part => part.type === type)?.value;
-
-  return `${get('year')}-${get('month')}-${get('day')}`;
-}
-
-function dateInDhaka(value) {
-  if (!value) return null;
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return null;
-  }
-
-  return dhakaDate(date);
-}
-
-// ==========================================
-// 9. MAIN API HANDLER
 // ==========================================
 
 export const config = {
@@ -601,31 +560,19 @@ export default async function handler(req, res) {
   try {
     const now = new Date();
     const nowMs = now.getTime();
-    const today = dhakaDate(now);
-    const dayBeforeYesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 2 * 86400000));
+    const aggregatePromise = fetchAggregateGoogleSources();
 
-    // Start the dated archive request alongside the publisher RSS batches.
-    // This avoids adding its full network latency after all source requests.
-    const aggregatePromise = fetchAggregateGoogleSources(dayBeforeYesterdayDate);
+    // Fetch sources concurrently instead of waiting for three sequential batches.
+    const results = await Promise.all(SOURCES.map(fetchSource));
 
-    // Fetch in bounded batches to keep the 56-source edition within server limits.
-    const results = [];
-    for (let i = 0; i < SOURCES.length; i += 20) {
-      const batch = await Promise.all(SOURCES.slice(i, i + 20).map(fetchSource));
-      results.push(...batch);
-    }
-
-    // Use shared Google News feeds to backfill publishers whose own RSS
-    // endpoints are blocked, and explicitly retrieve the older calendar day.
+    // Use shared Google News feeds to backfill publishers whose own RSS endpoints are blocked.
     const aggregateByPublisher = await aggregatePromise;
     for (const result of results) {
       const fallbackArticles = aggregateByPublisher.get(result.name) || [];
       if (!fallbackArticles.length) continue;
 
       if (result.success) {
-        // Keep publisher-feed coverage, but supplement it with Google News
-        // results so older calendar-day sections are not limited to the
-        // short rolling window exposed by some publisher RSS feeds.
+        // Supplement publisher feeds with the shared Google News results.
         result.articles = [...result.articles, ...fallbackArticles];
       } else {
         result.success = true;
@@ -668,14 +615,8 @@ export default async function handler(req, res) {
       const age = (nowMs - new Date(article.published).getTime()) / 3600000;
       return age >= 0 && age <= 24;
     });
-    const yesterdayDate = dhakaDate(new Date(new Date(today + 'T00:00:00+06:00').getTime() - 86400000));
-    const yesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === yesterdayDate);
-    const dayBeforeYesterdayArticles = nationalArticles.filter(article => dateInDhaka(article.published) === dayBeforeYesterdayDate);
     const todayNews = sortBanglaFirst(todayArticles, sortLatest).slice(0,50);
-    const yesterdayNews = sortBanglaFirst(yesterdayArticles, sortLatest).slice(0,50);
-    const dayBeforeYesterdayNews = sortBanglaFirst(dayBeforeYesterdayArticles, sortLatest).slice(0,50);
     const todayTop = sortBanglaFirst(todayArticles, (a,b) => b.importance - a.importance || sortLatest(a,b)).slice(0,20);
-    const recent = sortBanglaFirst([...todayArticles, ...yesterdayArticles, ...dayBeforeYesterdayArticles], sortLatest).slice(0,150);
     const international = sortBanglaFirst(internationalArticles, sortLatest).slice(0,50);
 
     const categoryKeys = ['Cricket','Football','Movies','Entertainment','World Politics','World Economy','Science','Technology'];
@@ -706,17 +647,14 @@ export default async function handler(req, res) {
     const payload = {
       top20,
       today: todayNews,
-      yesterday: yesterdayNews,
-      dayBeforeYesterday: dayBeforeYesterdayNews,
       todayTop,
-      recent,
       international,
       categories,
       continental,
 
       // Compatibility fields.
       top: todayTop.slice(0, 12),
-      more: recent,
+      more: todayNews,
 
       sourcesConfigured: SOURCES.length,
       sourcesByType: { bangladesh: SOURCES.filter(s => s.type === 'bangladesh').length, international: SOURCES.filter(s => s.type === 'international').length },
